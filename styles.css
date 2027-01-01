@@ -85,31 +85,17 @@ body {
   .labels svg,
   .greeting svg,
   .rabbit {
-    /* Offset the drawings independently, without bending the ink or moving hit areas. */
-    animation: flutter .8s steps(1, end) infinite;
-    will-change: transform;
+    filter: url(#ink-motion);
   }
+}
 
-  .illustration svg { animation-delay: -.32s; }
-  .about-link svg { animation-delay: -.56s; }
-  .contact svg { animation-delay: -.17s; }
-  .greeting svg { animation-duration: .92s; }
-  .rabbit { animation-duration: .87s; }
+/* Start with an empty bubble, even on a slow first load. */
+.typing [data-char]:not(.typed) {
+  visibility: hidden;
 }
 
 @keyframes appear {
   from { opacity: 0; transform: translateY(6%) scale(.9) rotate(-5deg); }
-}
-
-@keyframes flutter {
-  0%, 100% { transform: translate(.13px, -.18px) rotate(.024deg); }
-  12.5% { transform: translate(-.26px, .14px) rotate(-.033deg); }
-  25% { transform: translate(.21px, .29px) rotate(.014deg); }
-  37.5% { transform: translate(.31px, -.12px) rotate(-.023deg); }
-  50% { transform: translate(-.18px, -.27px) rotate(.032deg); }
-  62.5% { transform: translate(.09px, .11px) rotate(-.017deg); }
-  75% { transform: translate(-.32px, .24px) rotate(.01deg); }
-  87.5% { transform: translate(.17px, -.29px) rotate(-.03deg); }
 }
 
 @media (max-aspect-ratio: 9/10) {

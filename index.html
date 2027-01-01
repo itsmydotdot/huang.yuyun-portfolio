@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f5f1e8">
   <meta name="description" content="Yuyun Huang's portfolio of illustration, design projects, and Twine games.">
   <title>Yuyun Huang — Portfolio</title>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="script.js?v=4"></script>
 </head>
 <body id="top">
   <main class="homepage" id="works">
@@ -16,6 +16,13 @@
       <filter id="pencil" x="-10%" y="-15%" width="120%" height="130%">
         <feTurbulence type="fractalNoise" baseFrequency=".24" numOctaves="3" result="grain"/>
         <feDisplacementMap in="SourceGraphic" in2="grain" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="ink-motion" x="-5%" y="-8%" width="110%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency=".032" numOctaves="2" result="texture">
+          <animate attributeName="seed" values="2;6;11;4;6;2;4;11" calcMode="discrete" dur=".56s" repeatCount="indefinite"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="texture" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="shifted"/>
+        <feComposite in="shifted" in2="SourceGraphic" operator="arithmetic" k2=".28" k3=".72"/>
       </filter>
     </svg>
     <div class="drawing">
@@ -65,12 +72,12 @@
               <path data-char="," d="M144 99L138 110"/>
               <path data-char="I" d="M193 63L214 61M204 63L198 101M189 102L209 100"/>
               <path data-char="’" d="M234 59L229 70"/>
-              <path data-char="m" d="M253 77L249 101Q271 54 266 100Q288 55 283 99"/>
+              <path data-word-end data-char="m" d="M253 77L249 101Q271 54 266 100Q288 55 283 99"/>
               <path data-char="Y" d="M310 61L320 82L336 59M320 82L316 100"/>
               <path data-char="u" d="M342 76Q333 122 360 76L357 100"/>
               <path data-char="y" d="M372 75Q362 119 389 75Q386 123 368 119Q359 116 379 105"/>
               <path data-char="u" d="M401 76Q392 120 419 76L416 99"/>
-              <path data-char="n" d="M431 76L427 100Q453 54 446 99"/>
+              <path data-word-end data-char="n" d="M431 76L427 100Q453 54 446 99"/>
               <path data-char="H" d="M474 59L468 100M495 58L490 99M469 80L493 78"/>
               <path data-char="U" d="M507 60Q497 102 509 100Q522 101 527 59"/>
             </g>
@@ -83,9 +90,9 @@
               <path data-char="I" d="M0 61L21 60M11 62L6 100M-2 100L16 100"/>
               <path data-char="t" d="M34 65Q23 108 36 98M24 78L42 76"/>
               <path data-char="’" d="M50 60L46 69"/>
-              <path data-char="s" d="M68 77C55 71 47 82 59 87C74 95 54 105 49 98"/>
+              <path data-word-end data-char="s" d="M68 77C55 71 47 82 59 87C74 95 54 105 49 98"/>
               <path data-char="m" d="M91 76L87 100Q109 55 104 99Q127 56 121 100"/>
-              <path data-char="y" d="M135 76Q126 119 153 76Q147 123 131 119Q121 115 144 104"/>
+              <path data-word-end data-char="y" d="M135 76Q126 119 153 76Q147 123 131 119Q121 115 144 104"/>
               <path data-char="p" d="M177 77L171 118M176 87C198 54 204 102 176 99"/>
               <path data-char="o" d="M214 76C198 80 201 108 215 99Q231 77 213 76"/>
               <path data-char="r" d="M235 77L231 99Q239 74 250 76"/>
@@ -94,7 +101,7 @@
               <path data-char="o" d="M309 76C293 80 296 108 310 99Q326 77 308 76"/>
               <path data-char="l" d="M333 59Q324 103 331 100"/>
               <path data-char="i" d="M348 76L344 100M350 64L351 62"/>
-              <path data-char="o" d="M370 76C354 80 357 108 371 99Q387 77 369 76"/>
+              <path data-word-end data-char="o" d="M370 76C354 80 357 108 371 99Q387 77 369 76"/>
               <path data-char="w" d="M401 76Q398 123 414 80Q413 119 429 75"/>
               <path data-char="e" d="M438 89C470 79 444 66 438 86Q432 108 454 97"/>
               <path data-char="b" d="M471 59L463 98C483 52 498 102 464 100"/>
