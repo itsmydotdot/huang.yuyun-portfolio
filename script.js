@@ -85,14 +85,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Reuse a single sound so a quick sweep across the labels can't stack strokes.
-  const pencil = document.querySelector("#pencil-sound");
-  pencil.volume = .42;
+  // Reuse a single sound so a quick sweep across the labels can't stack sounds.
+  const hoverSound = document.querySelector("#hover-sound");
   let blocked = false;
-  function playStroke() {
-    pencil.currentTime = 0;
+  function playHoverSound() {
+    hoverSound.currentTime = 0;
     blocked = false;
-    pencil.play().catch(error => {
+    hoverSound.play().catch(error => {
       blocked = error.name === "NotAllowedError";
     });
   }
@@ -100,14 +99,14 @@ document.addEventListener("DOMContentLoaded", () => {
   for (const label of drawing.querySelectorAll(".labels > span")) {
     label.addEventListener("pointerenter", () => {
       if (label.dataset.trigger) showPose(label.dataset.trigger);
-      playStroke();
+      playHoverSound();
     });
     label.addEventListener("pointerleave", () => {
       if (label.dataset.trigger) showPose("idle");
     });
     // Browsers may require a click before allowing the first hover sound.
     label.addEventListener("click", () => {
-      if (blocked) playStroke();
+      if (blocked) playHoverSound();
     });
   }
   drawing.querySelector(".rabbit").addEventListener("click", () => {
