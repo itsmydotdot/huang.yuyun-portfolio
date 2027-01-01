@@ -2,18 +2,36 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 if (!reducedMotion.matches) {
   document.documentElement.classList.add("typing");
-  document.addEventListener("DOMContentLoaded", typeGreeting, { once: true });
 }
 
-function typeGreeting() {
+document.addEventListener("DOMContentLoaded", () => {
   const letters = [...document.querySelectorAll(".letters [data-char]")];
   const cursor = document.createElementNS("http://www.w3.org/2000/svg", "path");
   cursor.setAttribute("d", "M4 59L0 103");
   cursor.setAttribute("stroke-width", "3");
 
-  let index = 0;
+  const greeting = document.querySelector(".greeting");
+  let timer, frame, index;
+
+  function schedule(delay) {
+    timer = setTimeout(() => {
+      frame = requestAnimationFrame(typeNext);
+    }, delay);
+  }
+
+  function replay() {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    cursor.remove();
+    index = 0;
+    document.documentElement.classList.add("typing");
+    letters.forEach(letter => letter.classList.remove("typed"));
+    for (const animation of greeting.getAnimations()) animation.currentTime = 0;
+    schedule(reducedMotion.matches ? 0 : 480);
+  }
+
   function typeNext() {
-    if (reducedMotion.matches || index === letters.length) {
+    if (index === letters.length) {
       cursor.remove();
       document.documentElement.classList.remove("typing");
       return;
@@ -30,11 +48,12 @@ function typeGreeting() {
     if (letter.hasAttribute("data-word-end")) delay = 190;
     if (letter.dataset.char === ",") delay = 320;
     if (letter.hasAttribute("data-line-end")) delay = 560;
-    setTimeout(() => requestAnimationFrame(typeNext), delay);
+    schedule(delay);
   }
 
-  setTimeout(() => requestAnimationFrame(typeNext), 480);
-}
+  document.querySelector(".rabbit").addEventListener("click", replay);
+  if (!reducedMotion.matches) replay();
+});
 
 // Make four separate drawings from the absolute M/L/Q/C paths in this illustration.
 // Each take has its own endpoints, bends, and pencil pressure.

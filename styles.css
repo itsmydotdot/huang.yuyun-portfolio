@@ -45,7 +45,7 @@ body {
   color: #91974d;
 }
 
-.drawing svg:not(.rabbit) {
+.drawing svg {
   display: block;
   width: 100%;
   fill: none;
@@ -58,7 +58,7 @@ body {
   filter: url(#pencil);
 }
 
-.drawing .rabbit > g {
+.drawing .rabbit svg > g {
   filter: url(#graphite);
 }
 
@@ -66,7 +66,20 @@ body {
 .illustration { left: 22.95%; top: 38.46%; width: 22.04%; }
 .about-link { left: 9.02%; top: 57.69%; width: 12.78%; }
 .contact { left: 29.61%; top: 66.1%; width: 17.04%; }
-.rabbit { left: 48.1%; top: 25.64%; width: 47.6%; height: auto; }
+.rabbit {
+  left: 48.1%;
+  top: 25.64%;
+  width: 47.6%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rabbit:focus-visible {
+  outline: 2px dashed #787d43;
+  outline-offset: 3px;
+}
 
 .greeting {
   width: 32%;
