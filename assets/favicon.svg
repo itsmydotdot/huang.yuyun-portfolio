@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 36 520 520" width="520" height="520">
+  <title>Yuyun's rabbit</title>
+  <style>
+    .ink { stroke-width: 15; }
+    .heavy { stroke-width: 22; }
+    @media (max-width: 48px) {
+      .ink { stroke-width: 22; }
+      .heavy { stroke-width: 25; }
+    }
+    @media (max-width: 24px) {
+      .ink, .heavy { stroke-width: 33; }
+    }
+    @media (min-width: 96px) {
+      .ink { filter: url(#pencil); }
+    }
+  </style>
+  <filter id="pencil" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".43" numOctaves="3" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="9" xChannelSelector="R" yChannelSelector="G" result="line"/>
+    <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1.8 0 .20" result="tooth"/>
+    <feComposite in="line" in2="tooth" operator="in"/>
+  </filter>
+  <g class="ink" stroke="#181717" stroke-linecap="round" stroke-linejoin="round" fill="#f5f1e8">
+    <path d="M249 493Q171 486 135 449C104 429 101 413 94 371Q87 327 118 296Q139 272 152 268C151 207 146 128 162 103Q190 69 223 74C257 74 253 110 259 154L263 246L297 237C296 169 291 68 338 65Q388 57 402 118Q408 153 407 251C429 262 448 305 459 335Q466 367 461 410C455 461 394 492 308 494"/>
+    <g fill="none" class="heavy">
+      <path d="M162 105Q191 69 223 74Q245 76 250 94M316 79Q324 66 339 65Q375 60 391 90M265 246L294 238"/>
+      <path d="M149 269Q127 283 116 300M151 463Q184 486 246 493M311 494Q374 497 421 467"/>
+      <path d="M172 389Q182 373 205 343M242 368Q264 336 273 304M257 350L296 342"/>
+      <path d="M299 337C302 284 377 286 399 319Q426 362 390 392C364 410 321 407 310 379Q296 354 299 337Z"/>
+    </g>
+    <path d="M242 429Q242 468 255 513Q264 540 284 529C305 517 308 467 311 438"/>
+    <path class="heavy" fill="none" d="M220 412Q225 442 266 420Q287 450 333 431"/>
+  </g>
+</svg>
