@@ -7,9 +7,9 @@
 
 :root {
   color-scheme: light;
-  --paper: #f7f7f5;
-  --ink: #111f26;
-  --lime: #dfff28;
+  --paper: #f5f1e8;
+  --ink: #282624;
+  --lime: #d7dc92;
   --gray: #7a7d85;
   --muted: color-mix(in srgb, var(--gray) 76%, var(--ink));
   --line: rgb(17 31 38 / 18%);
@@ -26,7 +26,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--paper) url("assets/paper.webp") repeat;
+  background-size: 610px;
   color: var(--ink);
   font: 600 1rem/1.6 Quicksand, "Trebuchet MS", sans-serif;
 }
@@ -87,39 +88,6 @@ h1, h2, p {
   white-space: nowrap;
 }
 
-.site-header {
-  display: flex;
-  min-height: clamp(73px, 9vw, 125px);
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.site-header h1 {
-  font-size: clamp(1.35rem, 2.75vw, 2.45rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -.055em;
-}
-
-.wordmark {
-  display: block;
-  text-transform: lowercase;
-}
-
-.wordmark span {
-  background: linear-gradient(transparent 54%, var(--lime) 54% 91%, transparent 91%);
-}
-
-.about-link {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 9px;
-  font-size: clamp(1.05rem, 2vw, 1.55rem);
-  text-transform: lowercase;
-}
-
 .arrow {
   position: relative;
   display: inline-block;
@@ -151,23 +119,18 @@ h1, h2, p {
   transform-origin: right center;
 }
 
-.arrow--down {
-  transform: rotate(90deg);
-}
-
 .arrow--up {
   margin-inline-start: 4px;
   transform: rotate(-45deg);
 }
 
-.about-link:hover,
 .site-footer a:hover {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
 
 #main {
-  padding-block-start: clamp(150px, 21vw, 312px);
+  padding-block-start: 32px;
 }
 
 .works,
@@ -496,4 +459,103 @@ h1, h2, p {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Keep the original 1996 × 1248 composition on wide screens. */
+.homepage {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+}
+
+.ink-filter {
+  position: absolute;
+}
+
+.drawing {
+  position: relative;
+  width: min(100vw, 159svh);
+  aspect-ratio: 1996 / 1248;
+}
+
+.drawing a, .rabbit, .greeting {
+  position: absolute;
+}
+
+.drawing a {
+  transition: color .16s ease;
+  stroke-width: 5.5;
+}
+
+.drawing a:is(:hover, :focus-visible, :active) {
+  color: #91974d;
+}
+
+.drawing svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.drawing g {
+  filter: url(#pencil);
+}
+
+.projects { left: 10.52%; top: 20.83%; width: 20.54%; }
+.illustration { left: 22.95%; top: 38.46%; width: 22.04%; }
+.about-link { left: 9.02%; top: 57.69%; width: 12.78%; }
+.contact { left: 29.61%; top: 66.1%; width: 17.04%; }
+.rabbit { left: 48.1%; top: 25.64%; width: 47.6%; height: auto; }
+
+.greeting {
+  width: 32%;
+  top: 6%;
+  left: 63%;
+  stroke-width: 4;
+  transform: rotate(-3deg);
+  transform-origin: 15% 90%;
+}
+
+.bubble {
+  stroke-width: 5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .greeting { animation: appear .48s ease-out both; }
+  .intro { animation: reveal .5s 1.55s both; }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .drawing a svg,
+  .greeting svg,
+  .rabbit {
+    filter: url(#boil);
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(6%) scale(.9) rotate(-5deg); }
+}
+
+@keyframes reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-aspect-ratio: 9/10) {
+  .drawing {
+    width: min(100vw, 59svh);
+    aspect-ratio: 3 / 5;
+  }
+
+  .projects { left: 8%; top: 3%; width: 42%; }
+  .illustration { left: 42%; top: 14%; width: 51%; }
+  .about-link { left: 10%; top: 24%; width: 29%; }
+  .contact { left: 51%; top: 30%; width: 38%; }
+  .rabbit { left: 6%; top: 60%; width: 88%; }
+  .greeting { left: 29%; top: 43%; width: 66%; }
 }

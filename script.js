@@ -1,4 +1,4 @@
-const works = document.querySelector("#works");
+const works = document.querySelector("#projects");
 const filters = [...works.querySelectorAll("[data-filter]")];
 const cards = [...works.querySelectorAll(".work-card")];
 const status = document.querySelector("#filter-status");
@@ -6,7 +6,7 @@ const status = document.querySelector("#filter-status");
 function showCategory(category) {
   let visibleCount = 0;
   for (const card of cards) {
-    card.hidden = category !== "works" && card.dataset.category !== category;
+    card.hidden = category !== "projects" && card.dataset.category !== category;
     if (!card.hidden) visibleCount += 1;
   }
 
@@ -18,7 +18,7 @@ function showCategory(category) {
 
 function syncCategory() {
   const category = location.hash.slice(1);
-  if (!category) showCategory("works");
+  if (!category || category === "works") showCategory("projects");
   if (!filters.some((filter) => filter.dataset.filter === category)) return;
 
   showCategory(category);
