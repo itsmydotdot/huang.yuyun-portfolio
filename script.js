@@ -6,6 +6,7 @@ if (!reducedMotion.matches) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const drawing = document.querySelector(".drawing");
+  const labels = drawing.querySelectorAll("[data-trigger]");
   const poses = drawing.querySelectorAll("[data-pose]");
   let activePose = "idle";
   const greeting = drawing.querySelector(".greeting");
@@ -67,6 +68,9 @@ document.addEventListener("DOMContentLoaded", () => {
     stop();
     if (activePose === "idle") resumeAt = index ?? introLetters.length;
     activePose = name;
+    for (const label of labels) {
+      label.setAttribute("aria-pressed", String(label.dataset.trigger === name));
+    }
     for (const pose of poses) {
       pose.toggleAttribute("hidden", pose.dataset.pose !== name);
     }
@@ -110,15 +114,32 @@ document.addEventListener("DOMContentLoaded", () => {
     playHoverSound();
   });
 
-  for (const label of drawing.querySelectorAll(".labels > span")) {
-    label.addEventListener("pointerenter", () => {
-      if (label.dataset.trigger) showPose(label.dataset.trigger);
+  for (const label of labels) {
+    const name = label.dataset.trigger;
+    // Touch emits pointerleave on release. Only a mouse should preview on hover.
+    label.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse") return;
+      showPose(name);
       playHoverSound();
     });
-    label.addEventListener("pointerleave", () => {
-      if (label.dataset.trigger) showPose("idle");
+    label.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse" && activePose === name) showPose("idle");
+    });
+    label.addEventListener("click", event => {
+      if (activePose === name) {
+        if (event.pointerType !== "mouse") showPose("idle");
+        return;
+      }
+      showPose(name);
+      playHoverSound();
     });
   }
+  document.addEventListener("pointerdown", event => {
+    if (!event.target.closest("button")) showPose("idle");
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") showPose("idle");
+  });
   drawing.querySelector(".rabbit").addEventListener("click", () => {
     showPose("idle");
     replay();

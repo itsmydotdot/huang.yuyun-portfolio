@@ -32,16 +32,24 @@ body {
   aspect-ratio: 1996 / 1248;
 }
 
-.labels > span, .rabbit, .greeting, .question, .project-line, .about-line {
+.labels > button, .rabbit, .greeting, .question, .project-line, .about-line {
   position: absolute;
 }
 
-.labels > span {
+.labels > button {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: color .16s ease;
   stroke-width: 5.5;
 }
 
-.labels > span:hover {
+.labels > button[aria-pressed="true"] {
   color: #91974d;
 }
 
@@ -76,6 +84,7 @@ body {
   cursor: pointer;
 }
 
+.labels > button:focus-visible,
 .sound-toggle:focus-visible,
 .rabbit:focus-visible {
   outline: 2px dashed #787d43;
@@ -164,13 +173,13 @@ body {
   opacity: 0;
 }
 
-.labels > span:hover .ring {
+.labels > button[aria-pressed="true"] .ring {
   stroke-dashoffset: 0;
   opacity: .93;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .labels > span:hover .ring {
+  .labels > button[aria-pressed="true"] .ring {
     transition: stroke-dashoffset .44s cubic-bezier(.35, .06, .23, .98);
   }
 }

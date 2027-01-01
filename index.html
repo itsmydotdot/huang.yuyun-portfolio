@@ -8,8 +8,8 @@
   <title>Yuyun Huang — Portfolio</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="styles.css?v=13">
-  <script src="script.js?v=12"></script>
+  <link rel="stylesheet" href="styles.css?v=14">
+  <script src="script.js?v=13"></script>
 </head>
 <body id="top">
   <audio id="hover-sound" preload="auto" src="assets/bounce.wav"></audio>
@@ -71,7 +71,7 @@
         </svg>
       </button>
       <div class="labels">
-        <span class="projects" data-trigger="projects" role="img" aria-label="Projects">
+        <button type="button" class="projects" data-trigger="projects" aria-pressed="false" aria-label="Projects">
           <svg viewBox="210 260 410 170" aria-hidden="true">
             <path class="ring" pathLength="1" d="M486 441C344 469 153 446 154 355C155 277 279 242 418 235C543 228 668 246 668 315C668 386 545 441 392 453Q276 466 214 434"/>
             <g>
@@ -79,8 +79,8 @@
               <path stroke-width="3" d="M232 291L239 413M384 297L386 381Q386 395 379 397M408 289L433 289M409 324L439 324M516 280L552 282M529 283L532 351M551 356L558 360"/>
             </g>
           </svg>
-        </span>
-        <span class="illustration" data-trigger="illustration" role="img" aria-label="Illustration">
+        </button>
+        <button type="button" class="illustration" data-trigger="illustration" aria-pressed="false" aria-label="Illustration">
           <svg viewBox="458 480 440 164" aria-hidden="true">
             <path class="ring" pathLength="1" d="M785 655C621 685 407 661 408 563C409 481 545 454 712 451C843 449 938 481 937 541C935 609 822 658 693 669Q535 687 472 636"/>
             <g>
@@ -88,8 +88,8 @@
               <path stroke-width="3" d="M479 499L477 541M484 625L481 605M525 509L523 559M617 506L647 502M636 502L635 529M718 549L720 583M779 518L777 553M875 500L878 541"/>
             </g>
           </svg>
-        </span>
-        <span class="about-link" data-trigger="about" role="img" aria-label="About">
+        </button>
+        <button type="button" class="about-link" data-trigger="about" aria-pressed="false" aria-label="About">
           <svg viewBox="180 720 255 175" aria-hidden="true">
             <path class="ring" pathLength="1" d="M343 913C227 935 140 890 142 826C144 755 237 696 332 695C431 694 486 741 475 810C466 868 372 919 277 916Q197 925 154 879"/>
             <g>
@@ -97,8 +97,8 @@
               <path stroke-width="3" d="M196 845L226 780M246 737L249 762M278 762L276 804M346 793L344 826M401 748L395 818"/>
             </g>
           </svg>
-        </span>
-        <span class="contact" data-trigger="contact" role="img" aria-label="Contact">
+        </button>
+        <button type="button" class="contact" data-trigger="contact" aria-pressed="false" aria-label="Contact">
           <svg viewBox="591 825 340 175" aria-hidden="true">
             <path class="ring" pathLength="1" d="M819 1013C674 1042 556 1007 548 939C539 857 646 811 742 805C871 796 980 820 980 897C980 986 847 1019 730 1020Q639 1041 579 986"/>
             <g>
@@ -106,7 +106,7 @@
               <path stroke-width="3" d="M623 974Q629 986 649 981M751 856L795 857M779 859L780 925M803 938L819 883M829 898L837 948M898 846L901 901"/>
             </g>
           </svg>
-        </span>
+        </button>
       </div>
       <button type="button" class="rabbit" aria-label="Replay the rabbit’s greeting">
         <svg viewBox="960 320 950 720" aria-hidden="true">
