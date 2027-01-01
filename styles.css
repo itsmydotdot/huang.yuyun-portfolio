@@ -58,6 +58,10 @@ body {
   filter: url(#pencil);
 }
 
+.drawing .rabbit > g {
+  filter: url(#graphite);
+}
+
 .projects { left: 10.52%; top: 20.83%; width: 20.54%; }
 .illustration { left: 22.95%; top: 38.46%; width: 22.04%; }
 .about-link { left: 9.02%; top: 57.69%; width: 12.78%; }
