@@ -32,7 +32,7 @@ body {
   aspect-ratio: 1996 / 1248;
 }
 
-.labels > span, .rabbit, .greeting, .question, .project-line {
+.labels > span, .rabbit, .greeting, .question, .project-line, .about-line {
   position: absolute;
 }
 
@@ -76,9 +76,34 @@ body {
   cursor: pointer;
 }
 
+.sound-toggle:focus-visible,
 .rabbit:focus-visible {
   outline: 2px dashed #787d43;
   outline-offset: 3px;
+}
+
+.sound-toggle {
+  position: fixed;
+  z-index: 1;
+  top: clamp(12px, 2.5vh, 28px);
+  right: clamp(14px, 2vw, 40px);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 4px;
+  width: clamp(50px, 4vw, 72px);
+  cursor: pointer;
+}
+
+.sound-toggle:hover,
+.sound-toggle[aria-pressed="true"] .sound-on {
+  color: #91974d;
+  stroke: currentColor;
+}
+
+.sound-toggle[aria-pressed="false"] .sound-on,
+.sound-toggle[aria-pressed="true"] .sound-off {
+  display: none;
 }
 
 .greeting {
@@ -106,6 +131,14 @@ body {
   left: 38%;
   width: 30%;
   top: 9%;
+}
+
+.about-line {
+  left: 49%;
+  top: 15%;
+  width: 16%;
+  stroke-width: 4;
+  pointer-events: none;
 }
 
 [data-pose][hidden] {
@@ -165,5 +198,6 @@ body {
   .contact { left: 51%; top: 30%; width: 38%; }
   .rabbit { left: 6%; top: 60%; width: 88%; }
   .question, .project-line { left: 3%; top: 41%; width: 64%; }
+  .about-line { left: 13%; top: 43%; width: 31%; }
   .greeting { left: 29%; top: 43%; width: 66%; }
 }

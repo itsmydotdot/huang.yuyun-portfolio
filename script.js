@@ -87,14 +87,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Reuse a single sound so a quick sweep across the labels can't stack sounds.
   const hoverSound = document.querySelector("#hover-sound");
-  let blocked = false;
+  const soundToggle = drawing.querySelector(".sound-toggle");
+  let soundEnabled = false;
+
+  function setSound(enabled) {
+    soundEnabled = enabled;
+    soundToggle.setAttribute("aria-pressed", String(enabled));
+    soundToggle.title = enabled ? "Mute sound" : "Turn sound on";
+    if (!enabled) hoverSound.pause();
+  }
+
   function playHoverSound() {
+    if (!soundEnabled) return;
     hoverSound.currentTime = 0;
-    blocked = false;
     hoverSound.play().catch(error => {
-      blocked = error.name === "NotAllowedError";
+      if (error.name !== "AbortError") setSound(false);
     });
   }
+
+  soundToggle.addEventListener("click", () => {
+    setSound(!soundEnabled);
+    playHoverSound();
+  });
 
   for (const label of drawing.querySelectorAll(".labels > span")) {
     label.addEventListener("pointerenter", () => {
@@ -103,10 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     label.addEventListener("pointerleave", () => {
       if (label.dataset.trigger) showPose("idle");
-    });
-    // Browsers may require a click before allowing the first hover sound.
-    label.addEventListener("click", () => {
-      if (blocked) playHoverSound();
     });
   }
   drawing.querySelector(".rabbit").addEventListener("click", () => {

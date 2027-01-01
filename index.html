@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f5f1e8">
   <meta name="description" content="Yuyun Huang's portfolio of illustration, design projects, and Twine games.">
   <title>Yuyun Huang — Portfolio</title>
-  <link rel="stylesheet" href="styles.css?v=9">
-  <script src="script.js?v=11"></script>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script src="script.js?v=12"></script>
 </head>
 <body id="top">
   <audio id="hover-sound" preload="auto" src="assets/bounce.wav"></audio>
@@ -49,6 +49,16 @@
       </filter>
     </svg>
     <div class="drawing">
+      <button type="button" class="sound-toggle" aria-label="Sound effects" aria-pressed="false" title="Turn sound on">
+        <svg viewBox="0 0 106 94" aria-hidden="true">
+          <g stroke-width="5">
+            <path d="M12 38L30 36Q42 24 56 16L53 79L30 60L13 59Q10 46 12 38ZM30 36L31 60"/>
+            <path d="M16 42L25 40M16 49L26 46M17 55L25 52" stroke-width="3"/>
+            <path class="sound-off" d="M72 36L92 56M92 34Q83 41 71 58"/>
+            <path class="sound-on" d="M70 34Q80 45 69 59M83 21Q106 44 82 71"/>
+          </g>
+        </svg>
+      </button>
       <div class="labels">
         <span class="projects" data-trigger="projects" role="img" aria-label="Projects">
           <svg viewBox="210 260 410 170" aria-hidden="true">
@@ -68,7 +78,7 @@
             </g>
           </svg>
         </span>
-        <span class="about-link" role="img" aria-label="About">
+        <span class="about-link" data-trigger="about" role="img" aria-label="About">
           <svg viewBox="180 720 255 175" aria-hidden="true">
             <path class="ring" pathLength="1" d="M343 913C227 935 140 890 142 826C144 755 237 696 332 695C431 694 486 741 475 810C466 868 372 919 277 916Q197 925 154 879"/>
             <g>
@@ -125,6 +135,22 @@
             <path fill="#282624" stroke-width="1.3" d="M1353 518Q1357 520 1347 547Q1345 543 1353 518ZM1366 519Q1369 523 1358 546Q1356 542 1366 519Z"/>
             <path d="M1313 520Q1343 476 1382 511M1313 581Q1324 598 1359 595M1241 621Q1224 648 1256 656C1271 658 1274 639 1287 647Q1304 659 1319 640M1255 677Q1269 691 1282 679" stroke-width="5.8"/>
           </g>
+          <g data-pose="about" hidden fill="none" stroke="#282624" stroke-width="5.9" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Upright ears and tuft -->
+            <path d="M1338 423C1353 383 1395 293 1435 262Q1467 236 1489 256C1520 279 1478 349 1484 393M1496 372L1494 393M1507 398Q1519 406 1527 406L1540 367C1546 378 1540 408 1546 412L1581 326M1562 421C1583 374 1599 292 1656 284C1711 276 1694 343 1683 373Q1668 419 1644 463"/>
+            <!-- Cheeks, fringe and glasses -->
+            <path d="M1330 433C1293 486 1271 519 1274 584M1279 626Q1298 705 1367 711L1395 716Q1402 725 1460 731Q1525 736 1568 715L1601 716Q1630 707 1643 701Q1666 695 1672 665Q1688 658 1678 618L1674 614Q1677 559 1655 511M1646 481Q1659 489 1692 526" stroke-width="5.7"/>
+            <path d="M1310 555Q1322 551 1339 534M1333 565Q1355 559 1382 520M1376 566C1403 541 1455 488 1467 446M1399 545L1438 554M1499 536L1542 502M1523 545L1552 517" stroke-width="6.3"/>
+            <path d="M1524 617C1486 618 1436 601 1438 549C1440 519 1459 480 1485 475C1530 466 1567 482 1576 521Q1583 550 1575 580C1563 602 1549 616 1524 617Z" stroke-width="6.6"/>
+            <path d="M1370 607Q1351 642 1386 631Q1394 628 1400 634Q1440 651 1468 637M1409 648Q1411 677 1431 674Q1442 672 1447 645M1409 692Q1424 708 1448 696" stroke-width="6.3"/>
+            <!-- Pointing at the cheek -->
+            <path d="M1241 646Q1315 613 1274 585C1243 575 1158 620 1128 656C1092 694 1119 744 1143 779L1183 854Q1211 906 1249 910Q1301 918 1336 877M1243 646Q1283 650 1286 691C1294 734 1259 750 1224 765M1240 759Q1280 819 1298 869" stroke-width="6.4"/>
+            <!-- T-shirt and collar -->
+            <path fill="#302e2c" fill-rule="evenodd" d="M1267 800Q1291 740 1347 709L1396 717Q1477 747 1568 714L1602 715L1640 705C1688 731 1737 861 1697 881Q1680 890 1645 891L1645 966L1354 969L1347 889Q1340 871 1289 844ZM1395 722Q1405 766 1438 767Q1464 768 1482 734Q1446 733 1395 722Z"/>
+            <path stroke="#909359" stroke-width="4.9" d="M1397 808Q1443 810 1513 797M1430 796L1442 823M1469 791L1457 818M1426 843C1436 829 1473 826 1473 850Q1474 871 1448 875Q1421 876 1426 843ZM1429 859L1471 855M1449 875L1459 955M1401 894Q1416 898 1494 885M1358 948C1406 951 1422 944 1493 948Q1579 954 1644 943"/>
+            <path d="M1693 884L1694 963M1680 694L1670 709L1688 718Q1684 740 1697 748Q1714 753 1721 787L1749 780M1727 809L1742 802M1730 826L1737 862L1735 881Q1744 893 1738 914" stroke-width="5"/>
+            <path d="M1241 962C1340 963 1362 972 1485 966C1581 961 1664 971 1776 961" stroke-width="7.4"/>
+          </g>
           <g class="finished" data-pose="projects" hidden fill="none" stroke="#282624" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round">
             <!-- One upright ear and one folded ear -->
             <path d="M1526 429C1506 374 1490 357 1458 352Q1429 344 1402 364C1379 372 1342 429 1352 459Q1363 510 1424 501C1456 502 1472 474 1493 456L1506 436M1533 414L1536 429M1542 420L1566 420C1563 366 1565 314 1602 271C1632 238 1696 253 1699 306Q1707 362 1683 415L1665 453"/>
@@ -169,6 +195,19 @@
           </g>
         </svg>
       </button>
+      <div class="about-line" data-pose="about" hidden>
+        <span class="visually-hidden">Me?</span>
+        <svg viewBox="0 0 300 220" aria-hidden="true">
+          <g>
+            <path class="bubble" d="M168 167C80 182 14 154 14 95C14 42 83 13 155 16C226 17 271 45 268 90Q267 132 219 155Q234 186 277 204Q213 205 168 167Z"/>
+            <g class="letters" transform="translate(71 -3) scale(1.24 1.18)">
+              <path data-char="M" d="M3 102Q6 81 12 56L25 90L48 56L45 102"/>
+              <path data-char="e" d="M57 88C94 77 67 64 58 84Q49 107 76 97"/>
+              <path data-line-end data-char="?" d="M86 66C97 46 122 62 104 78Q95 85 95 90M94 100L95 101"/>
+            </g>
+          </g>
+        </svg>
+      </div>
       <div class="project-line" data-pose="projects" hidden>
         <span class="visually-hidden">It finished itself!</span>
         <svg viewBox="0 0 550 240" aria-hidden="true">
