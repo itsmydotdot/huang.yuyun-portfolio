@@ -45,7 +45,7 @@ body {
   color: #91974d;
 }
 
-.drawing svg {
+.drawing svg:not(.rabbit) {
   display: block;
   width: 100%;
   fill: none;
@@ -54,7 +54,7 @@ body {
   stroke-linecap: round;
 }
 
-.drawing svg > g {
+.drawing svg > g, .ring {
   filter: url(#pencil);
 }
 
@@ -81,11 +81,27 @@ body {
   .greeting { animation: appear .48s ease-out both; }
 }
 
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .labels svg,
-  .greeting svg,
-  .rabbit {
-    filter: url(#ink-motion);
+/* The loop starts underneath the word, then doubles back past the start. */
+.labels svg {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ring {
+  stroke-width: 3.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.labels > span:hover .ring {
+  stroke-dashoffset: 0;
+  opacity: .93;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .labels > span:hover .ring {
+    transition: stroke-dashoffset .44s cubic-bezier(.35, .06, .23, .98);
   }
 }
 

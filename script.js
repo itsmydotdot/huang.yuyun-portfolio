@@ -35,3 +35,66 @@ function typeGreeting() {
 
   setTimeout(() => requestAnimationFrame(typeNext), 480);
 }
+
+// Make four separate drawings from the absolute M/L/Q/C paths in this illustration.
+// Each take has its own endpoints, bends, and pencil pressure.
+function redraw(path, amount) {
+  const offset = () => (Math.random() * 2 - 1) * amount;
+  let x, y;
+  return path.replace(/([MLQC])([^MLQCZ]+)/g, (_, command, coords) => {
+    const points = coords.trim().split(/\s+/).map(Number);
+    const endX = points.at(-2) + offset();
+    const endY = points.at(-1) + offset();
+    if (command === "L" && Math.hypot(x - endX, y - endY) > 35) {
+      // Long pencil lines bow a little differently with each pass.
+      command = "Q";
+      points.unshift((x + endX) / 2, (y + endY) / 2);
+    }
+    for (let i = 0; i < points.length - 2; i++) points[i] += offset() * 1.65;
+    points[points.length - 2] = x = endX;
+    points[points.length - 1] = y = endY;
+    return command + points.map(n => n.toFixed(2)).join(" ");
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const desktop = matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)");
+  const strokes = [...document.querySelectorAll(".drawing path:not(.ring)")].map(path => {
+    const d = path.getAttribute("d");
+    const width = parseFloat(getComputedStyle(path).strokeWidth);
+    const amount = path.hasAttribute("data-char") ? .5 : 1.35;
+    const frames = Array.from({length: 4}, () => ({
+      d: redraw(d, amount),
+      width: (width * (.94 + Math.random() * .12)).toFixed(2)
+    }));
+    return { path, d, frames };
+  });
+
+  const order = [0, 1, 2, 3, 1, 3, 0, 2];
+  let timer;
+  let index = 0;
+  function nextFrame() {
+    const frame = order[index++ % order.length];
+    for (const { path, frames } of strokes) {
+      path.setAttribute("d", frames[frame].d);
+      path.style.strokeWidth = frames[frame].width;
+    }
+  }
+
+  function syncMotion() {
+    clearInterval(timer);
+    if (desktop.matches && !document.hidden) {
+      nextFrame();
+      timer = setInterval(nextFrame, 83);
+    } else {
+      for (const { path, d } of strokes) {
+        path.setAttribute("d", d);
+        path.style.removeProperty("stroke-width");
+      }
+    }
+  }
+
+  desktop.addEventListener("change", syncMotion);
+  document.addEventListener("visibilitychange", syncMotion);
+  syncMotion();
+});
