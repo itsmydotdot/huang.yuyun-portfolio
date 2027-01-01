@@ -85,9 +85,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  for (const label of drawing.querySelectorAll("[data-trigger]")) {
-    label.addEventListener("pointerenter", () => showPose(label.dataset.trigger));
-    label.addEventListener("pointerleave", () => showPose("idle"));
+  // Reuse a single sound so a quick sweep across the labels can't stack strokes.
+  const pencil = document.querySelector("#pencil-sound");
+  pencil.volume = .42;
+  let blocked = false;
+  function playStroke() {
+    pencil.currentTime = 0;
+    blocked = false;
+    pencil.play().catch(error => {
+      blocked = error.name === "NotAllowedError";
+    });
+  }
+
+  for (const label of drawing.querySelectorAll(".labels > span")) {
+    label.addEventListener("pointerenter", () => {
+      if (label.dataset.trigger) showPose(label.dataset.trigger);
+      playStroke();
+    });
+    label.addEventListener("pointerleave", () => {
+      if (label.dataset.trigger) showPose("idle");
+    });
+    // Browsers may require a click before allowing the first hover sound.
+    label.addEventListener("click", () => {
+      if (blocked) playStroke();
+    });
   }
   drawing.querySelector(".rabbit").addEventListener("click", () => {
     showPose("idle");
