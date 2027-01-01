@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f5f1e8">
   <meta name="description" content="Yuyun Huang's portfolio of illustration, design projects, and Twine games.">
   <title>Yuyun Huang — Portfolio</title>
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="script.js?v=8"></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="script.js?v=9"></script>
 </head>
 <body id="top">
   <main class="homepage" id="works">
@@ -49,7 +49,7 @@
     </svg>
     <div class="drawing">
       <div class="labels">
-        <span class="projects" role="img" aria-label="Projects">
+        <span class="projects" data-trigger="projects" role="img" aria-label="Projects">
           <svg viewBox="210 260 410 170" aria-hidden="true">
             <path class="ring" pathLength="1" d="M486 441C344 469 153 446 154 355C155 277 279 242 418 235C543 228 668 246 668 315C668 386 545 441 392 453Q276 466 214 434"/>
             <g>
@@ -58,7 +58,7 @@
             </g>
           </svg>
         </span>
-        <span class="illustration" role="img" aria-label="Illustration">
+        <span class="illustration" data-trigger="illustration" role="img" aria-label="Illustration">
           <svg viewBox="458 480 440 164" aria-hidden="true">
             <path class="ring" pathLength="1" d="M785 655C621 685 407 661 408 563C409 481 545 454 712 451C843 449 938 481 937 541C935 609 822 658 693 669Q535 687 472 636"/>
             <g>
@@ -88,7 +88,7 @@
       </div>
       <button type="button" class="rabbit" aria-label="Replay the rabbit’s greeting">
         <svg viewBox="960 320 950 720" aria-hidden="true">
-          <g fill="none" stroke="#282624" stroke-width="5.0" stroke-linejoin="round" stroke-linecap="round">
+          <g data-pose="idle" fill="none" stroke="#282624" stroke-width="5.0" stroke-linejoin="round" stroke-linecap="round">
             <!-- Chair -->
             <path d="M1057 497Q1016 504 993 526C972 581 1023 722 1069 780Q1084 792 1112 785M1018 525Q1005 531 1011 561M1102 787Q1113 825 1126 842M1116 783L1139 834M1187 821C1166 820 1133 845 1114 858Q1091 870 1112 907M1120 915Q1146 938 1209 945M1121 885Q1154 904 1182 913M1223 922L1248 927M1257 857Q1251 895 1285 890L1294 900"/>
             <path d="M1134 795Q1130 821 1149 817L1191 819Q1186 876 1198 914Q1206 919 1213 912Q1202 858 1211 818L1279 817Q1296 815 1296 798Q1293 792 1258 793Z" stroke-width="3.3"/>
@@ -124,7 +124,27 @@
             <path fill="#282624" stroke-width="1.3" d="M1353 518Q1357 520 1347 547Q1345 543 1353 518ZM1366 519Q1369 523 1358 546Q1356 542 1366 519Z"/>
             <path d="M1313 520Q1343 476 1382 511M1313 581Q1324 598 1359 595M1241 621Q1224 648 1256 656C1271 658 1274 639 1287 647Q1304 659 1319 640M1255 677Q1269 691 1282 679" stroke-width="5.8"/>
           </g>
-          <g class="artist" fill="none" stroke="#282624" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <g class="finished" data-pose="projects" hidden fill="none" stroke="#282624" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round">
+            <!-- One upright ear and one folded ear -->
+            <path d="M1526 429C1506 374 1490 357 1458 352Q1429 344 1402 364C1379 372 1342 429 1352 459Q1363 510 1424 501C1456 502 1472 474 1493 456L1506 436M1533 414L1536 429M1542 420L1566 420C1563 366 1565 314 1602 271C1632 238 1696 253 1699 306Q1707 362 1683 415L1665 453"/>
+            <path d="M1377 499Q1359 553 1370 592Q1347 617 1368 623Q1364 637 1382 645M1349 556Q1365 554 1373 544M1664 451C1698 488 1709 514 1713 577Q1730 595 1725 621"/>
+            <!-- Fringe, glasses and smile -->
+            <path d="M1424 576Q1440 568 1452 547M1466 574L1498 536M1504 571Q1549 510 1553 455M1525 542L1543 538M1592 532L1615 502M1609 538L1631 509"/>
+            <path d="M1544 538C1548 503 1564 488 1594 483C1628 475 1655 496 1653 544Q1655 591 1606 594C1574 595 1537 582 1544 538ZM1553 571Q1563 594 1601 594M1614 594Q1633 593 1641 578"/>
+            <path d="M1473 615Q1472 643 1499 640Q1511 640 1521 626Q1550 648 1577 619M1510 661Q1531 672 1545 657" stroke-width="6.4"/>
+            <!-- Raised paws -->
+            <path d="M1192 703C1156 661 1194 604 1246 606C1292 602 1339 651 1317 702M1220 611Q1217 642 1224 653M1265 609Q1266 635 1271 649"/>
+            <path d="M1703 741C1668 729 1654 695 1663 663C1674 622 1728 610 1759 641C1779 660 1784 718 1750 733Q1739 741 1719 743M1705 627L1704 663M1744 634L1740 666M1748 735Q1733 795 1693 765" stroke-width="6.4"/>
+            <!-- Sweater and desk -->
+            <path fill="#282624" d="M1325 673Q1351 656 1379 649L1381 644Q1391 651 1404 651C1422 665 1504 680 1543 684Q1591 680 1663 656Q1650 700 1676 725Q1681 750 1695 766Q1697 798 1688 827L1441 820L1394 717Q1386 701 1356 704Q1344 672 1325 676Z"/>
+            <path stroke="#909359" stroke-width="3.5" d="M1476 710Q1514 714 1544 706M1498 701L1503 724M1527 699Q1525 713 1516 723M1495 741Q1496 733 1515 733Q1533 734 1516 757Q1495 770 1495 741ZM1496 746L1522 742M1508 760Q1515 780 1513 813M1469 781L1539 774M1598 704L1587 755M1580 780L1585 785M1439 809Q1512 810 1566 811Q1612 805 1682 808"/>
+            <path d="M1687 825Q1792 822 1837 825" stroke-width="7"/>
+            <!-- Laptop lid, stickers and keyboard -->
+            <path d="M1095 698C1193 705 1243 709 1366 705Q1391 702 1398 725L1476 882Q1491 902 1497 929Q1613 905 1677 878L1680 897Q1591 932 1500 949C1389 956 1314 938 1205 939C1182 914 1142 801 1094 716ZM1220 918Q1281 917 1310 922M1350 925L1375 927M1397 928L1414 930M1434 931L1460 933M1611 872Q1646 870 1677 878" stroke-width="7.1"/>
+            <path fill="#282624" d="M1459 851Q1483 860 1611 855L1614 876Q1550 895 1491 904ZM1193 727L1250 729L1262 765L1209 766ZM1207 836L1235 832Q1253 875 1253 890L1226 891Q1209 856 1207 836Z"/>
+            <path d="M1124 722L1166 723L1204 814L1166 811Q1149 760 1124 722ZM1328 739L1370 735Q1391 777 1408 828L1366 826ZM1228 783L1256 811L1271 777M1256 811Q1270 839 1275 858M1327 855C1333 833 1378 844 1369 869C1363 895 1317 889 1327 855Z" stroke-width="6.4"/>
+          </g>
+          <g class="artist" data-pose="illustration" hidden fill="none" stroke="#282624" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
             <!-- Table, sheet of paper, sketch and eraser -->
             <path d="M1155 803Q1197 805 1274 803M1663 808Q1723 805 1772 808M1208 803C1180 828 1161 861 1128 894L1058 982L1059 987Q1094 981 1135 988C1254 992 1371 1000 1519 991C1544 970 1549 933 1582 897Q1607 868 1625 828" stroke-width="7.2"/>
             <path d="M1284 831C1263 823 1227 833 1225 849Q1219 867 1238 872L1280 883C1259 871 1239 886 1251 894C1260 902 1293 904 1286 917C1277 938 1317 935 1321 966L1348 956Q1315 954 1349 936Q1365 929 1336 927C1325 907 1381 918 1378 901M1324 965Q1396 968 1433 955Q1468 949 1472 944" stroke-width="7.3"/>
@@ -148,7 +168,34 @@
           </g>
         </svg>
       </button>
-      <div class="question">
+      <div class="project-line" data-pose="projects" hidden>
+        <span class="visually-hidden">It finished itself!</span>
+        <svg viewBox="0 0 550 240" aria-hidden="true">
+          <g>
+            <path class="bubble" d="M407 175C294 200 20 187 16 103C12 41 143 13 275 15C434 12 539 42 535 99Q533 141 463 161Q474 193 527 223Q459 216 407 175Z"/>
+            <g class="letters" transform="translate(65 10) scale(1.02 1)">
+              <path data-char="I" d="M0 61L21 60M11 62L6 100M-2 100L16 100"/>
+              <path data-word-end data-char="t" d="M34 65Q23 108 36 98M24 78L42 76"/>
+              <path data-char="f" d="M84 63Q66 48 62 116M58 80L78 77"/>
+              <path data-char="i" d="M92 76L88 100M94 64L95 62"/>
+              <path data-char="n" d="M107 76L103 100Q129 54 122 99"/>
+              <path data-char="i" d="M137 76L133 100M139 62L140 61"/>
+              <path data-char="s" d="M165 77C152 71 144 82 156 87C171 95 151 105 146 98"/>
+              <path data-char="h" d="M180 59L172 100Q198 52 191 100"/>
+              <path data-char="e" d="M201 89C233 79 207 66 201 86Q195 108 217 97"/>
+              <path data-word-end data-char="d" d="M244 81C233 65 215 104 230 101Q240 99 249 58Q242 91 243 100"/>
+              <path data-char="i" d="M273 76L269 100M275 62L276 61"/>
+              <path data-char="t" d="M293 65Q282 108 295 98M283 78L302 76"/>
+              <path data-char="s" d="M326 77C313 71 305 82 317 87C332 95 312 105 307 98"/>
+              <path data-char="e" d="M335 89C367 79 341 66 335 86Q329 108 351 97"/>
+              <path data-char="l" d="M366 59Q357 103 364 100"/>
+              <path data-char="f" d="M398 63Q380 48 376 116M372 80L392 77"/>
+              <path data-line-end data-char="!" d="M411 58L405 88M404 99L404 101"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="question" data-pose="illustration" hidden>
         <span class="visually-hidden">Is that all I've got?</span>
         <svg viewBox="0 0 650 250" aria-hidden="true">
           <g>
@@ -175,7 +222,7 @@
           </g>
         </svg>
       </div>
-      <div class="greeting">
+      <div class="greeting" data-pose="idle">
         <span class="visually-hidden">Hi, I’m Yuyun HUANG. It’s my portfolio website.</span>
         <svg viewBox="0 0 610 285" aria-hidden="true">
           <g>

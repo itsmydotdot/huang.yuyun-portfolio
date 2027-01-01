@@ -32,7 +32,7 @@ body {
   aspect-ratio: 1996 / 1248;
 }
 
-.labels > span, .rabbit, .greeting, .question {
+.labels > span, .rabbit, .greeting, .question, .project-line {
   position: absolute;
 }
 
@@ -94,7 +94,7 @@ body {
   overflow: visible;
 }
 
-.question {
+.question, .project-line {
   left: 31%;
   top: 8%;
   width: 34%;
@@ -102,9 +102,13 @@ body {
   pointer-events: none;
 }
 
-.drawing:not(.illustrating) :is(.artist, .question),
-.illustrating .rabbit svg > g:not(.artist),
-.illustrating .greeting {
+.project-line {
+  left: 38%;
+  width: 30%;
+  top: 9%;
+}
+
+[data-pose][hidden] {
   display: none;
 }
 
@@ -160,6 +164,6 @@ body {
   .about-link { left: 10%; top: 24%; width: 29%; }
   .contact { left: 51%; top: 30%; width: 38%; }
   .rabbit { left: 6%; top: 60%; width: 88%; }
-  .question { left: 3%; top: 41%; width: 64%; }
+  .question, .project-line { left: 3%; top: 41%; width: 64%; }
   .greeting { left: 29%; top: 43%; width: 66%; }
 }

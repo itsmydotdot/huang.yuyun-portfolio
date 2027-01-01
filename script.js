@@ -6,11 +6,10 @@ if (!reducedMotion.matches) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const drawing = document.querySelector(".drawing");
-  const illustration = drawing.querySelector(".illustration");
+  const poses = drawing.querySelectorAll("[data-pose]");
+  let activePose = "idle";
   const greeting = drawing.querySelector(".greeting");
-  const question = drawing.querySelector(".question");
   const introLetters = [...greeting.querySelectorAll("[data-char]")];
-  const questionLetters = [...question.querySelectorAll("[data-char]")];
   let letters = introLetters;
   let resumeAt = introLetters.length;
   const cursor = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -60,21 +59,25 @@ document.addEventListener("DOMContentLoaded", () => {
     if (letter.hasAttribute("data-word-end")) delay = 190;
     if (letter.dataset.char === ",") delay = 320;
     if (letter.hasAttribute("data-line-end")) delay = 560;
-    schedule(letters === questionLetters ? delay * .6 : delay);
+    schedule(activePose === "idle" ? delay : delay * .6);
   }
 
-  function showArtist(active) {
-    if (drawing.classList.contains("illustrating") === active) return;
+  function showPose(name) {
+    if (name === activePose) return;
     stop();
-    drawing.classList.toggle("illustrating", active);
-    if (active) {
-      resumeAt = index ?? introLetters.length;
-      letters = questionLetters;
-      index = 0;
-      letters.forEach(letter => letter.classList.remove("typed"));
-    } else {
+    if (activePose === "idle") resumeAt = index ?? introLetters.length;
+    activePose = name;
+    for (const pose of poses) {
+      pose.toggleAttribute("hidden", pose.dataset.pose !== name);
+    }
+
+    if (name === "idle") {
       letters = introLetters;
       index = resumeAt;
+    } else {
+      letters = [...drawing.querySelectorAll(`[data-pose="${name}"] [data-char]`)];
+      index = 0;
+      letters.forEach(letter => letter.classList.remove("typed"));
     }
     if (!reducedMotion.matches && index < letters.length) {
       document.documentElement.classList.add("typing");
@@ -82,10 +85,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  illustration.addEventListener("pointerenter", () => showArtist(true));
-  illustration.addEventListener("pointerleave", () => showArtist(false));
+  for (const label of drawing.querySelectorAll("[data-trigger]")) {
+    label.addEventListener("pointerenter", () => showPose(label.dataset.trigger));
+    label.addEventListener("pointerleave", () => showPose("idle"));
+  }
   drawing.querySelector(".rabbit").addEventListener("click", () => {
-    showArtist(false);
+    showPose("idle");
     replay();
   });
   if (!reducedMotion.matches) replay();
