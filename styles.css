@@ -32,7 +32,7 @@ body {
   aspect-ratio: 1996 / 1248;
 }
 
-.labels > span, .rabbit, .greeting {
+.labels > span, .rabbit, .greeting, .question {
   position: absolute;
 }
 
@@ -90,6 +90,24 @@ body {
   transform-origin: 15% 90%;
 }
 
+.rabbit svg {
+  overflow: visible;
+}
+
+.question {
+  left: 31%;
+  top: 8%;
+  width: 34%;
+  stroke-width: 4;
+  pointer-events: none;
+}
+
+.drawing:not(.illustrating) :is(.artist, .question),
+.illustrating .rabbit svg > g:not(.artist),
+.illustrating .greeting {
+  display: none;
+}
+
 .bubble {
   stroke-width: 5;
 }
@@ -142,5 +160,6 @@ body {
   .about-link { left: 10%; top: 24%; width: 29%; }
   .contact { left: 51%; top: 30%; width: 38%; }
   .rabbit { left: 6%; top: 60%; width: 88%; }
+  .question { left: 3%; top: 41%; width: 64%; }
   .greeting { left: 29%; top: 43%; width: 66%; }
 }

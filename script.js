@@ -5,12 +5,18 @@ if (!reducedMotion.matches) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const letters = [...document.querySelectorAll(".letters [data-char]")];
+  const drawing = document.querySelector(".drawing");
+  const illustration = drawing.querySelector(".illustration");
+  const greeting = drawing.querySelector(".greeting");
+  const question = drawing.querySelector(".question");
+  const introLetters = [...greeting.querySelectorAll("[data-char]")];
+  const questionLetters = [...question.querySelectorAll("[data-char]")];
+  let letters = introLetters;
+  let resumeAt = introLetters.length;
   const cursor = document.createElementNS("http://www.w3.org/2000/svg", "path");
   cursor.setAttribute("d", "M4 59L0 103");
   cursor.setAttribute("stroke-width", "3");
 
-  const greeting = document.querySelector(".greeting");
   let timer, frame, index;
 
   function schedule(delay) {
@@ -19,10 +25,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }, delay);
   }
 
-  function replay() {
+  function stop() {
     clearTimeout(timer);
     cancelAnimationFrame(frame);
     cursor.remove();
+    document.documentElement.classList.remove("typing");
+  }
+
+  function replay() {
+    stop();
+    letters = introLetters;
     index = 0;
     document.documentElement.classList.add("typing");
     letters.forEach(letter => letter.classList.remove("typed"));
@@ -48,10 +60,34 @@ document.addEventListener("DOMContentLoaded", () => {
     if (letter.hasAttribute("data-word-end")) delay = 190;
     if (letter.dataset.char === ",") delay = 320;
     if (letter.hasAttribute("data-line-end")) delay = 560;
-    schedule(delay);
+    schedule(letters === questionLetters ? delay * .6 : delay);
   }
 
-  document.querySelector(".rabbit").addEventListener("click", replay);
+  function showArtist(active) {
+    if (drawing.classList.contains("illustrating") === active) return;
+    stop();
+    drawing.classList.toggle("illustrating", active);
+    if (active) {
+      resumeAt = index ?? introLetters.length;
+      letters = questionLetters;
+      index = 0;
+      letters.forEach(letter => letter.classList.remove("typed"));
+    } else {
+      letters = introLetters;
+      index = resumeAt;
+    }
+    if (!reducedMotion.matches && index < letters.length) {
+      document.documentElement.classList.add("typing");
+      schedule(65);
+    }
+  }
+
+  illustration.addEventListener("pointerenter", () => showArtist(true));
+  illustration.addEventListener("pointerleave", () => showArtist(false));
+  drawing.querySelector(".rabbit").addEventListener("click", () => {
+    showArtist(false);
+    replay();
+  });
   if (!reducedMotion.matches) replay();
 });
 
