@@ -85,20 +85,18 @@ body {
 .sound-toggle {
   position: fixed;
   z-index: 1;
-  top: clamp(12px, 2.5vh, 28px);
-  right: clamp(14px, 2vw, 40px);
+  top: clamp(6px, 1.45vh, 24px);
+  right: clamp(6px, 1.2vw, 28px);
   border: 0;
   background: transparent;
-  color: inherit;
+  color: #747e91;
   padding: 4px;
-  width: clamp(50px, 4vw, 72px);
+  width: clamp(52px, 5.6vw, 100px);
   cursor: pointer;
 }
 
-.sound-toggle:hover,
-.sound-toggle[aria-pressed="true"] .sound-on {
+.sound-toggle:hover {
   color: #91974d;
-  stroke: currentColor;
 }
 
 .sound-toggle[aria-pressed="false"] .sound-on,
