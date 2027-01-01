@@ -5,12 +5,6 @@ Works for postgraduate applications
 
 Run `python3 -m http.server 3000` from this directory and open `http://localhost:3000/` in a browser on the same computer. You can also open `index.html` directly. The site uses HTML, CSS, and JavaScript and has no build step.
 
-## Replace the placeholders
+## Homepage
 
-Add your artwork to `assets/`. In `index.html`, replace the `.image-placeholder` element inside the relevant card with an image, for example:
-
-```html
-<img src="assets/my-artwork.webp" alt="Describe the artwork" width="1200" height="900" loading="lazy">
-```
-
-Set `width` and `height` to the image's actual dimensions. The grid uses a 4:3 thumbnail crop, and the detail view shows the full image. Edit the work title and description in the same card. To add more work, copy a card and use the appropriate `data-category` value (`illustration`, `design`, or `twine`).
+The rabbit is in `assets/rabbit.svg`. The hand-drawn labels in `index.html` have hover colors but no destinations. Each `data-char` path is a complete handwritten character. The typewriter timing is in `script.js` and the desktop motion is in `styles.css`.

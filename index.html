@@ -6,165 +6,107 @@
   <meta name="theme-color" content="#f5f1e8">
   <meta name="description" content="Yuyun Huang's portfolio of illustration, design projects, and Twine games.">
   <title>Yuyun Huang — Portfolio</title>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#projects">Skip to content</a>
-  <header class="homepage" id="works">
+  <main class="homepage" id="works">
     <h1 class="visually-hidden">Yuyun Huang — Portfolio</h1>
     <svg width="0" height="0" class="ink-filter" aria-hidden="true">
       <filter id="pencil" x="-10%" y="-15%" width="120%" height="130%">
         <feTurbulence type="fractalNoise" baseFrequency=".24" numOctaves="3" result="grain"/>
         <feDisplacementMap in="SourceGraphic" in2="grain" scale="4" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
-      <!-- A few slightly different ink contours, like successive pencil drawings. -->
-      <filter id="boil" x="-4%" y="-6%" width="108%" height="112%">
-        <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" result="noise">
-          <animate attributeName="seed" values="3;8;5;11;8;2" dur="1.44s" calcMode="discrete" repeatCount="indefinite"/>
-        </feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
     </svg>
     <div class="drawing">
-      <nav aria-label="Main navigation">
-        <a class="projects" href="#projects" aria-label="Projects">
+      <div class="labels">
+        <span class="projects" role="img" aria-label="Projects">
           <svg viewBox="210 260 410 170" aria-hidden="true">
             <g>
               <path d="M238 412L231 289Q259 296 261 314Q265 333 233 334M284 374L279 295Q305 287 308 313Q310 322 283 332L316 355M328 295Q361 287 356 330Q355 351 337 351Q318 330 325 298ZM382 297Q380 321 385 376C389 403 359 414 337 393M432 291L410 290L408 342Q407 373 453 357M407 321L437 323M494 284C456 271 444 319 461 337Q482 359 509 341M515 282L552 280M530 281L533 392M597 289C574 267 554 313 576 322Q613 340 594 357Q571 371 551 354"/>
               <path stroke-width="3" d="M232 291L239 413M384 297L386 381Q386 395 379 397M408 289L433 289M409 324L439 324M516 280L552 282M529 283L532 351M551 356L558 360"/>
             </g>
           </svg>
-        </a>
-        <a class="illustration" href="#illustration" aria-label="Illustration">
+        </span>
+        <span class="illustration" role="img" aria-label="Illustration">
           <svg viewBox="458 480 440 164" aria-hidden="true">
             <g>
               <path d="M477 498Q475 567 483 624M497 510C497 562 486 629 516 623M524 508C524 554 514 624 549 614M557 528C549 616 587 616 574 530M610 518Q580 509 589 529Q631 567 577 612M617 505L647 501M634 505L631 603M658 601L659 508Q705 503 655 555C666 569 688 581 699 598M696 567Q700 537 712 502L718 584M699 549L715 547M731 503L755 500M744 507L740 606M778 516L773 596M818 518C804 516 801 548 796 568Q795 591 812 586Q833 581 820 519ZM839 588Q846 543 845 505Q889 681 875 502"/>
               <path stroke-width="3" d="M479 499L477 541M484 625L481 605M525 509L523 559M617 506L647 502M636 502L635 529M718 549L720 583M779 518L777 553M875 500L878 541"/>
             </g>
           </svg>
-        </a>
-        <a class="about-link" href="#about" aria-label="About">
+        </span>
+        <span class="about-link" role="img" aria-label="About">
           <svg viewBox="180 720 255 175" aria-hidden="true">
             <g>
               <path d="M195 844L247 735L260 877M199 809L252 811M277 761L278 864M276 761Q328 761 267 805C300 800 325 824 259 843M309 792Q318 780 329 791C337 807 326 846 314 837Q304 828 311 793M345 792Q338 847 356 841Q370 842 367 773M370 743Q396 747 418 738M400 744L390 879"/>
               <path stroke-width="3" d="M196 845L226 780M246 737L249 762M278 762L276 804M346 793L344 826M401 748L395 818"/>
             </g>
           </svg>
-        </a>
-        <!-- Replace aria-disabled with href="mailto:…" when a contact address is available. -->
-        <a class="contact" role="link" aria-disabled="true" aria-label="Contact">
+        </span>
+        <span class="contact" role="img" aria-label="Contact">
           <svg viewBox="591 825 340 175" aria-hidden="true">
             <g>
               <path d="M648 853C597 829 603 943 625 978Q636 988 653 978M656 892C668 879 694 900 688 919Q685 950 660 940Q649 936 655 895M714 944Q714 901 707 865L747 951Q754 873 742 868M751 858L795 855M780 858L782 961M802 940Q820 868 826 867L835 948M808 916L830 905M873 873C838 869 834 955 878 931M870 846L913 843M898 845Q902 936 895 983"/>
               <path stroke-width="3" d="M623 974Q629 986 649 981M751 856L795 857M779 859L780 925M803 938L819 883M829 898L837 948M898 846L901 901"/>
             </g>
           </svg>
-        </a>
-      </nav>
+        </span>
+      </div>
       <img class="rabbit" src="assets/rabbit.svg" width="950" height="720" alt="A rabbit in glasses leaning back at a laptop">
       <div class="greeting">
-        <span class="visually-hidden">Hi, I am Yuyun HUANG. It's my portfolio website.</span>
+        <span class="visually-hidden">Hi, I’m Yuyun HUANG. It’s my portfolio website.</span>
         <svg viewBox="0 0 610 285" aria-hidden="true">
           <g>
             <path class="bubble" d="M129 209C59 198 20 175 17 123C12 53 118 24 237 18C396 9 583 21 590 108C598 200 425 222 279 221Q226 221 182 216Q151 252 81 265Q121 237 129 209Z"/>
-            <path class="hello" d="M90 60L83 103M115 58L108 103M83 82L112 80M130 75L126 101M132 62L133 61M144 99L138 110
-              M179 63L200 61M190 63L184 101M175 102L195 100
-              M238 81C228 63 209 105 223 102L239 81Q232 104 242 100M253 77L249 101Q271 54 266 100Q288 55 283 99
-              M310 61L320 82L336 59M320 82L316 100M342 76Q333 122 360 76L357 100M372 75Q362 119 389 75Q386 123 368 119Q359 116 379 105M401 76Q392 120 419 76L416 99M431 76L427 100Q453 54 446 99
-              M474 59L468 100M495 58L490 99M469 80L493 78M507 60Q497 102 509 100Q522 101 527 59" transform="translate(20 0) scale(.82 1)"/>
-            <path class="hello" d="M0 98L16 60L21 99M6 86L20 85M31 99L36 60L50 99L56 60M88 65C71 45 51 105 75 99Q85 96 85 82L75 83" transform="translate(457 0) scale(.82 1)"/>
-            <path class="intro" transform="translate(65 69) scale(.83 1)" d="M0 61L21 60M11 62L6 100M-2 100L16 100M34 65Q23 108 36 98M24 78L42 76M50 60L46 69M68 77C55 71 47 82 59 87C74 95 54 105 49 98
-              M91 76L87 100Q109 55 104 99Q127 56 121 100M135 76Q126 119 153 76Q147 123 131 119Q121 115 144 104
-              M177 77L171 118M176 87C198 54 204 102 176 99M214 76C198 80 201 108 215 99Q231 77 213 76M235 77L231 99Q239 74 250 76M264 65Q252 108 267 98M254 78L273 76M298 63Q280 48 276 116M272 80L292 77M309 76C293 80 296 108 310 99Q326 77 308 76M333 59Q324 103 331 100M348 76L344 100M350 64L351 62M370 76C354 80 357 108 371 99Q387 77 369 76
-              M401 76Q398 123 414 80Q413 119 429 75M438 89C470 79 444 66 438 86Q432 108 454 97M471 59L463 98C483 52 498 102 464 100M511 76C498 71 490 82 502 87C517 95 497 105 492 98M524 75L520 99M526 63L527 61M544 64Q532 107 548 98M533 78L554 76M560 89C592 79 566 66 560 86Q554 108 576 97"/>
+            <g class="letters" transform="translate(20 0) scale(.82 1)">
+              <path data-char="H" d="M90 60L83 103M115 58L108 103M83 82L112 80"/>
+              <path data-char="i" d="M130 75L126 101M132 62L133 61"/>
+              <path data-char="," d="M144 99L138 110"/>
+              <path data-char="I" d="M193 63L214 61M204 63L198 101M189 102L209 100"/>
+              <path data-char="’" d="M234 59L229 70"/>
+              <path data-char="m" d="M253 77L249 101Q271 54 266 100Q288 55 283 99"/>
+              <path data-char="Y" d="M310 61L320 82L336 59M320 82L316 100"/>
+              <path data-char="u" d="M342 76Q333 122 360 76L357 100"/>
+              <path data-char="y" d="M372 75Q362 119 389 75Q386 123 368 119Q359 116 379 105"/>
+              <path data-char="u" d="M401 76Q392 120 419 76L416 99"/>
+              <path data-char="n" d="M431 76L427 100Q453 54 446 99"/>
+              <path data-char="H" d="M474 59L468 100M495 58L490 99M469 80L493 78"/>
+              <path data-char="U" d="M507 60Q497 102 509 100Q522 101 527 59"/>
+            </g>
+            <g class="letters" transform="translate(457 0) scale(.82 1)">
+              <path data-char="A" d="M0 98L16 60L21 99M6 86L20 85"/>
+              <path data-char="N" d="M31 99L36 60L50 99L56 60"/>
+              <path data-line-end data-char="G" d="M88 65C71 45 51 105 75 99Q85 96 85 82L75 83"/>
+            </g>
+            <g class="letters" transform="translate(65 69) scale(.83 1)">
+              <path data-char="I" d="M0 61L21 60M11 62L6 100M-2 100L16 100"/>
+              <path data-char="t" d="M34 65Q23 108 36 98M24 78L42 76"/>
+              <path data-char="’" d="M50 60L46 69"/>
+              <path data-char="s" d="M68 77C55 71 47 82 59 87C74 95 54 105 49 98"/>
+              <path data-char="m" d="M91 76L87 100Q109 55 104 99Q127 56 121 100"/>
+              <path data-char="y" d="M135 76Q126 119 153 76Q147 123 131 119Q121 115 144 104"/>
+              <path data-char="p" d="M177 77L171 118M176 87C198 54 204 102 176 99"/>
+              <path data-char="o" d="M214 76C198 80 201 108 215 99Q231 77 213 76"/>
+              <path data-char="r" d="M235 77L231 99Q239 74 250 76"/>
+              <path data-char="t" d="M264 65Q252 108 267 98M254 78L273 76"/>
+              <path data-char="f" d="M298 63Q280 48 276 116M272 80L292 77"/>
+              <path data-char="o" d="M309 76C293 80 296 108 310 99Q326 77 308 76"/>
+              <path data-char="l" d="M333 59Q324 103 331 100"/>
+              <path data-char="i" d="M348 76L344 100M350 64L351 62"/>
+              <path data-char="o" d="M370 76C354 80 357 108 371 99Q387 77 369 76"/>
+              <path data-char="w" d="M401 76Q398 123 414 80Q413 119 429 75"/>
+              <path data-char="e" d="M438 89C470 79 444 66 438 86Q432 108 454 97"/>
+              <path data-char="b" d="M471 59L463 98C483 52 498 102 464 100"/>
+              <path data-char="s" d="M511 76C498 71 490 82 502 87C517 95 497 105 492 98"/>
+              <path data-char="i" d="M524 75L520 99M526 63L527 61"/>
+              <path data-char="t" d="M544 64Q532 107 548 98M533 78L554 76"/>
+              <path data-line-end data-char="e" d="M560 89C592 79 566 66 560 86Q554 108 576 97"/>
+            </g>
           </g>
         </svg>
       </div>
     </div>
-  </header>
-
-  <main id="main" class="shell">
-    <section class="works" id="projects" aria-labelledby="works-title">
-      <h2 class="visually-hidden" id="works-title">Work</h2>
-      <div class="gallery-controls">
-        <div class="filters" role="group" aria-label="Filter by category">
-          <button type="button" data-filter="projects" aria-pressed="true">All</button>
-          <button type="button" data-filter="illustration" aria-pressed="false">Illustration</button>
-          <button type="button" data-filter="design" aria-pressed="false">Design Projects</button>
-          <button type="button" data-filter="twine" aria-pressed="false">Twine Games</button>
-        </div>
-        <div class="view-options" role="group" aria-label="Gallery layout">
-          <button type="button" data-view="grid" aria-pressed="true"><span class="grid-icon" aria-hidden="true"></span> Grid</button>
-          <button type="button" data-view="list" aria-pressed="false"><span class="list-icon" aria-hidden="true"></span> List</button>
-        </div>
-      </div>
-      <p class="visually-hidden" id="filter-status" role="status"></p>
-
-      <div class="work-grid" id="work-gallery" data-layout="grid">
-        <article class="work-card" data-category="illustration">
-          <button type="button" class="work-button" aria-haspopup="dialog">
-            <span class="work-media">
-              <span class="image-placeholder image-placeholder--illustration">
-                <span class="placeholder-label">Image placeholder</span>
-              </span>
-            </span>
-            <span class="work-caption">
-              <span class="work-title">Illustration</span>
-              <span class="arrow work-arrow" aria-hidden="true"></span>
-            </span>
-          </button>
-          <p class="work-description" hidden>Illustration preview coming soon.</p>
-        </article>
-        <article class="work-card" data-category="design">
-          <button type="button" class="work-button" aria-haspopup="dialog">
-            <span class="work-media">
-              <span class="image-placeholder image-placeholder--design">
-                <span class="placeholder-label">Image placeholder</span>
-              </span>
-            </span>
-            <span class="work-caption">
-              <span class="work-title">Design Project</span>
-              <span class="arrow work-arrow" aria-hidden="true"></span>
-            </span>
-          </button>
-          <p class="work-description" hidden>Design project preview coming soon.</p>
-        </article>
-        <article class="work-card" data-category="twine">
-          <button type="button" class="work-button" aria-haspopup="dialog">
-            <span class="work-media">
-              <span class="image-placeholder image-placeholder--twine">
-                <span class="placeholder-label">Image placeholder</span>
-              </span>
-            </span>
-            <span class="work-caption">
-              <span class="work-title">Twine Game</span>
-              <span class="arrow work-arrow" aria-hidden="true"></span>
-            </span>
-          </button>
-          <p class="work-description" hidden>Twine game preview coming soon.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <p>Hi, I’m Yuyun Huang. This is where I collect my illustrations, design projects, and interactive stories made with Twine.</p>
-    </section>
   </main>
-
-  <footer class="site-footer shell">
-    <span>Yuyun Huang</span>
-    <a href="#top">Back to top <span class="arrow arrow--up" aria-hidden="true"></span></a>
-  </footer>
-
-  <dialog class="work-dialog" aria-labelledby="dialog-title">
-    <button class="dialog-close" type="button" aria-label="Close work details" autofocus>×</button>
-    <div class="dialog-media"></div>
-    <div class="dialog-copy">
-      <h2 id="dialog-title"></h2>
-      <p class="dialog-description"></p>
-    </div>
-  </dialog>
 </body>
 </html>
