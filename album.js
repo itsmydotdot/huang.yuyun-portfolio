@@ -49,9 +49,8 @@ function createAlbum(playSound, reducedMotion) {
     const flip = work.querySelector(".flip");
     const caption = [item.source, item.title].filter(Boolean).join(" — ");
     image.alt = item.alt;
-    image.addEventListener("load", () => {
-      print.style.setProperty("--ratio", image.naturalWidth / image.naturalHeight);
-    });
+    // Size the print and its tape before the full-resolution file arrives.
+    print.style.setProperty("--ratio", item.width / item.height);
     image.src = item.src;
     credit.querySelector(".kind").textContent = item.kind || "Fan art";
     credit.querySelector("strong").textContent = item.source || item.title;
@@ -59,7 +58,7 @@ function createAlbum(playSound, reducedMotion) {
     function setSide(back) {
       work.classList.toggle("is-flipped", back);
       flip.setAttribute("aria-pressed", String(back));
-      flip.querySelector("span").textContent = back ? "View art" : "Flip for source";
+      flip.querySelector("span").textContent = back ? "View art" : (item.source ? "Flip for source" : "Flip for title");
       print.setAttribute("aria-label", (large ? "Back to book. " : "Enlarge. ") + (back ? caption : item.alt));
     }
     setSide(flipped);
@@ -141,7 +140,6 @@ function createAlbum(playSound, reducedMotion) {
       const start = work.querySelector(".print").getBoundingClientRect();
       const large = makePrint(index, true, work.classList.contains("is-flipped"));
       const print = large.querySelector(".print");
-      print.style.setProperty("--ratio", work.querySelector(".print").style.getPropertyValue("--ratio"));
       stage.replaceChildren(large);
       updateNav(viewer);
       viewer.showModal();

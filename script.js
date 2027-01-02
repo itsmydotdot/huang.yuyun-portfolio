@@ -126,8 +126,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let closing = false;
 
   const album = createAlbum(playSound, reducedMotion);
+  if (location.hash === "#illustration") album.open();
+  if (location.hash === "#contact") showLetter("contact");
   if (location.hash === "#illustration-preview") {
-    import("./preview.js").then(({ preview }) => preview(album));
+    import("./preview.js?v=2").then(({ preview }) => preview(album));
   }
 
   function showLetter(name) {
