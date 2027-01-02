@@ -8,19 +8,22 @@
   <title>Yuyun HUANG-Portfolio</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <link rel="preload" href="assets/parchment.webp" as="image">
   <link rel="preload" href="assets/special-elite.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=18">
-  <link rel="stylesheet" href="album.css?v=4">
-  <script defer src="artworks.js?v=3"></script>
-  <script defer src="album.js?v=4"></script>
-  <script src="script.js?v=18"></script>
+  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="album.css?v=5">
+  <script defer src="artworks.js?v=4"></script>
+  <script defer src="album.js?v=5"></script>
+  <script src="script.js?v=19"></script>
 </head>
 <body id="top">
   <audio id="hover-sound" preload="auto" src="assets/bounce.wav"></audio>
   <main class="homepage" id="works">
     <h1 class="visually-hidden">Yuyun HUANG-Portfolio</h1>
     <svg width="0" height="0" class="ink-filter" aria-hidden="true">
+      <pattern id="scroll-stock" width="425" height="425" patternUnits="userSpaceOnUse">
+        <rect width="425" height="425" stroke="none" fill="#fae9bf"/>
+        <image href="assets/paper.webp" width="425" height="425" preserveAspectRatio="none" opacity=".55" style="mix-blend-mode:multiply"/>
+      </pattern>
       <!-- Keep the paper grain fixed as the strokes change. -->
       <filter id="pencil" x="-10%" y="-15%" width="120%" height="130%" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency=".38" numOctaves="3" result="grain"/>
@@ -356,56 +359,64 @@
         </svg>
       </div>
     </div>
+    <p class="art-note">AI-free art. Vibe-coded site.</p>
   </main>
   <dialog id="letter">
     <div class="sheet">
-      <div class="leaf first">
-        <section class="bio">
-          <h2 id="about-title">
-            <span class="visually-hidden">ABOUT</span>
-            <svg viewBox="180 720 255 175" aria-hidden="true"><use href="#about-ink"/></svg>
-          </h2>
-          <p>I'm Yuyun Huang, an illustrator currently studying International Communications at the University of Nottingham Ningbo China.</p>
-          <p>The rabbit with glasses is my online alter ego.</p>
-        </section>
-        <section class="address">
-          <h2 id="contact-title">
-            <span class="visually-hidden">CONTACT</span>
-            <svg viewBox="591 825 340 175" aria-hidden="true"><use href="#contact-ink"/></svg>
-          </h2>
-          <p>I do read my emails.</p>
-          <svg class="mail" viewBox="0 0 260 166" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <g filter="url(#pencil)">
-              <path d="M60 81Q82 75 119 81L201 76L199 151Q142 155 62 152Z"/>
-              <path d="M62 82Q97 108 131 124L198 78M64 150L112 115M151 113Q175 127 197 149"/>
-              <path d="M88 78Q80 67 98 53Q95 16 107 14Q124 10 120 47L134 45Q139 4 153 11Q167 15 156 53Q174 62 168 78M107 71L113 63M119 70L125 63M123 67L136 66M137 67C139 51 160 59 155 70Q145 82 137 67Z"/>
-              <path stroke="#7b783c" d="M49 87L31 78M46 98L15 97M49 108L32 114M207 62L218 45M214 73L240 62M220 85L237 86"/>
-            </g>
+      <svg class="stationery" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="url(#scroll-stock)" d="M8 10Q88 6 153 10L274 8Q384 13 491 8Q487 80 492 163L490 287Q495 412 490 539L443 590Q304 586 221 591L149 589Q83 594 9 590Q13 472 7 401L10 247Q6 122 8 10Z"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" filter="url(#pencil)">
+          <path d="M8 10Q88 6 153 10L274 8Q384 13 491 8Q487 80 492 163L490 287Q495 412 490 539L443 590Q304 586 221 591L149 589Q83 594 9 590Q13 472 7 401L10 247Q6 122 8 10Z"/>
+          <path fill="#e9ce93" d="M490 539Q464 545 439 538Q444 566 443 590Q472 562 490 539Z"/>
+          <path stroke-width="1.4" d="M6 52L7 136M11 389L12 456M493 331L494 410M416 7L481 6M43 592Q106 589 138 592M451 553L463 543M451 561L474 544M450 566L456 561M17 549L27 537M16 558L35 539M19 564L28 555"/>
+        </g>
+      </svg>
+      <span class="paper-tape" aria-hidden="true"></span>
+      <section class="bio">
+        <h2 id="about-title">
+          <span class="visually-hidden">ABOUT</span>
+          <svg viewBox="180 720 255 175" aria-hidden="true"><use href="#about-ink"/></svg>
+        </h2>
+        <p>I'm Yuyun Huang, an illustrator currently studying International Communications at the University of Nottingham Ningbo China.</p>
+        <p>The rabbit with glasses is my online alter ego.</p>
+        <div class="signature">
+          <svg viewBox="0 0 100 78" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5Q1 29 22 44C45 61 64 32 42 26C23 22 27 73 91 60L75 50M91 61L79 72" filter="url(#pencil)"/>
           </svg>
-        </section>
-      </div>
-      <div class="turn">
-        <div class="leaf second">
-          <img class="bio portrait" src="assets/alter-ego.svg" alt="Yuyun’s rabbit alter ego striking a pose with one paw on her head.">
-          <dl class="address">
-            <dt>Primary</dt>
-            <dd><a href="mailto:huang.yuyun@outlook.com">huang.yuyun@outlook.com</a></dd>
-            <dt>University</dt>
-            <dd><a href="mailto:hnyyh22@nottingham.edu.cn">hnyyh22@nottingham.edu.cn</a></dd>
-            <dt>Phone</dt>
-            <dd><a href="tel:+8618958325990">+86 189 5832 5990</a></dd>
-            <dt>Social</dt>
-            <dd>
-              <a href="https://www.xiaohongshu.com/user/profile/60bc53b500000000010084e6" target="_blank" rel="noopener noreferrer">Xiaohongshu
-                <svg class="external-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 21Q13 12 20 4M6 5L21 3Q19 11 20 17" filter="url(#pencil)"/>
-                </svg>
-              </a>
-            </dd>
-          </dl>
+          <img class="portrait" src="assets/alter-ego.svg" alt="Yuyun’s rabbit alter ego striking a pose with one paw on her head.">
         </div>
-        <div class="leaf reverse" aria-hidden="true"></div>
-      </div>
+      </section>
+      <section class="address">
+        <h2 id="contact-title">
+          <span class="visually-hidden">CONTACT</span>
+          <svg viewBox="591 825 340 175" aria-hidden="true"><use href="#contact-ink"/></svg>
+        </h2>
+        <p>I do read my emails.</p>
+        <svg class="mail" viewBox="0 0 260 166" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g filter="url(#pencil)">
+            <path d="M60 81Q82 75 119 81L201 76L199 151Q142 155 62 152Z"/>
+            <path d="M62 82Q97 108 131 124L198 78M64 150L112 115M151 113Q175 127 197 149"/>
+            <path d="M88 78Q80 67 98 53Q95 16 107 14Q124 10 120 47L134 45Q139 4 153 11Q167 15 156 53Q174 62 168 78M107 71L113 63M119 70L125 63M123 67L136 66M137 67C139 51 160 59 155 70Q145 82 137 67Z"/>
+            <path stroke="#7b783c" d="M49 87L31 78M46 98L15 97M49 108L32 114M207 62L218 45M214 73L240 62M220 85L237 86"/>
+          </g>
+        </svg>
+        <dl>
+          <dt>Primary</dt>
+          <dd><a href="mailto:huang.yuyun@outlook.com">huang.yuyun@outlook.com</a></dd>
+          <dt>University</dt>
+          <dd><a href="mailto:hnyyh22@nottingham.edu.cn">hnyyh22@nottingham.edu.cn</a></dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+8618958325990">+86 189 5832 5990</a></dd>
+          <dt>Social</dt>
+          <dd>
+            <a href="https://www.xiaohongshu.com/user/profile/60bc53b500000000010084e6" target="_blank" rel="noopener noreferrer">Xiaohongshu
+              <svg class="external-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21Q13 12 20 4M6 5L21 3Q19 11 20 17" filter="url(#pencil)"/>
+              </svg>
+            </a>
+          </dd>
+        </dl>
+      </section>
       <button class="fold-close" type="button" aria-label="Close" autofocus>
         <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
           <path d="M10 9Q19 23 34 34M34 8Q29 15 11 35M12 9L19 20" filter="url(#pencil)"/>
@@ -417,10 +428,6 @@
     <div class="parchment">
       <svg class="ink-filter" width="0" height="0" aria-hidden="true">
         <defs>
-          <pattern id="scroll-stock" width="425" height="425" patternUnits="userSpaceOnUse">
-            <rect width="425" height="425" stroke="none" fill="#fae9bf"/>
-            <image href="assets/paper.webp" width="425" height="425" preserveAspectRatio="none" opacity=".55" style="mix-blend-mode:multiply"/>
-          </pattern>
           <g id="rolled-paper">
             <path stroke="none" fill="url(#scroll-stock)" d="M20 5Q91 3 156 6Q254 7 350 4C399 3 466 6 519 5Q534 5 534 23Q536 42 521 43C424 39 343 46 245 43Q137 39 19 44C-1 44 1 5 20 5Z"/>
             <path stroke="none" fill="#d7ba79" opacity=".48" d="M15 34Q99 39 191 36L179 39Q303 37 362 40L510 35L522 42Q446 40 404 43L257 43L155 41L27 44Z"/>

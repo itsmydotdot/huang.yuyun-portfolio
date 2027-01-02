@@ -57,5 +57,18 @@ const artworks = {
       source: "Fantastic Beasts, Evgeni Plushenko, Harry Potter, The Thick of It, Sherlock and Yes Minister",
       alt: "Six panels of characters, from Newt Scamander to Humphrey Appleby" },
   ],
-  traditional: []
+  traditional: [
+    { id: 1, src: "assets/traditional/disco-elysium-01.jpg", width: 1080, height: 1080,
+      source: "Disco Elysium", alt: "A detective in a wide-brimmed hat asking how you’re doing, drawn in black and white" },
+    { id: 2, src: "assets/traditional/disco-elysium-02.jpg", width: 1080, height: 1121,
+      source: "Disco Elysium", alt: "A gold-bordered drawing of a sleepy detective with glasses, a clock and a desk" },
+    { id: 3, src: "assets/traditional/disco-elysium-03.jpg", width: 1176, height: 1080,
+      source: "Disco Elysium", alt: "A crowd of admirers calling out to Kim as he reminds the detective that he’s drunk" },
+    { id: 4, src: "assets/traditional/disco-elysium-04.jpg", width: 1440, height: 1080,
+      source: "Disco Elysium", alt: "A smiling detective in a hat firing a stream of pink hearts from a finger gun" },
+    { id: 5, src: "assets/traditional/disco-elysium-05.jpg", width: 1184, height: 1080,
+      source: "Disco Elysium", alt: "A group of animal detectives under a hand-lettered welcome sign" },
+    { id: 6, src: "assets/traditional/disco-elysium-06.jpg", width: 1440, height: 1063,
+      source: "Disco Elysium", alt: "A stack of curious faces peering out of a black doorway into a beam of light" }
+  ]
 };

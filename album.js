@@ -138,9 +138,6 @@ function createAlbum(playSound, reducedMotion) {
     for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.medium === medium));
     gallery.replaceChildren(...items.map((item, index) => makePrint(item, index)));
     gallery.style.height = "";
-    if (!items.length) {
-      gallery.innerHTML = '<div class="blank-page"><img src="assets/alter-ego.svg" alt="">Traditional drawings coming soon.</div>';
-    }
     layout();
     scroller.scrollTop = offsets[medium];
     updateRolls();
@@ -314,8 +311,9 @@ function createAlbum(playSound, reducedMotion) {
       else this.open();
       return true;
     },
-    open() {
+    open(initialMedium = medium) {
       if (album.open) return;
+      medium = initialMedium;
       album.showModal();
       render();
       playSound(turn);

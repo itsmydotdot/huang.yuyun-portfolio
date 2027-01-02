@@ -175,21 +175,16 @@ body:has(#album[open]) { overflow: hidden; }
 .roll-arrow:disabled { visibility: hidden; }
 
 .gallery {
+  flex: none;
   position: relative;
   margin: calc(var(--diameter) * 1.25) 1%;
 }
-.gallery:has(.blank-page) { margin: 0; height: 100%; overflow: clip; }
-.blank-page {
-  height: 100%;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 1.4em;
-  color: #665735;
-  font-size: clamp(14px, 2vw, 22px);
-  rotate: -3deg;
+/* Centre short collections without pushing longer ones above the scroll area. */
+#album:has([data-medium="traditional"][aria-pressed="true"]) #collection {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
 }
-.blank-page img { width: min(50%, 34svh); mix-blend-mode: multiply; }
 .work {
   position: absolute;
   container-type: inline-size;

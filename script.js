@@ -120,14 +120,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const sheet = letter.querySelector(".sheet");
-  const flap = sheet.querySelector(".turn");
   const closeButton = sheet.querySelector(".fold-close");
-  let motion = [];
+  let motion;
   let closing = false;
 
   const album = createAlbum(playSound, reducedMotion);
   if (location.hash === "#illustration") album.open();
-  if (location.hash === "#contact") showLetter("contact");
+  if (location.hash === "#traditional") album.open("traditional");
+  if (location.hash === "#about" || location.hash === "#contact") showLetter(location.hash.slice(1));
   if (location.hash === "#illustration-preview") {
     import("./preview.js?v=3").then(({ preview }) => preview(album));
   }
@@ -147,16 +147,16 @@ document.addEventListener("DOMContentLoaded", () => {
     playSound(unfold);
     if (reducedMotion.matches) return;
 
-    // Rotate the second leaf around the crease, holding each drawing for a beat.
-    const flip = getComputedStyle(letter).getPropertyValue("--flip").trim();
-    const folded = flip.startsWith("rotateX") ? "0 25%" : "25% 0";
-    const timing = { duration: 460, easing: "steps(7, end)", fill: "both" };
-    motion = [
-      flap.animate([{ transform: flip }, { transform: flip, offset: .14 },
-        { transform: "none" }], timing),
-      sheet.animate([{ translate: folded, scale: .86 }, { translate: "0 0", scale: 1 }], timing),
-      closeButton.animate([{ opacity: 0 }, { opacity: 0, offset: .85 }, { opacity: 1 }], timing)
-    ];
+    // One loose sheet drops in, overshoots and settles in hand-drawn steps.
+    motion = sheet.animate([
+      "translateY(-13%) rotate(-8deg) scale(.2) rotateX(72deg)",
+      "translateY(-10%) rotate(-5deg) scale(.49) rotateX(60deg)",
+      "translateY(-7%) rotate(4deg) scale(.79) rotateX(31deg)",
+      "translateY(1%) rotate(2deg) scale(1.02) rotateX(-4deg)",
+      "translateY(-.6%) rotate(-1deg) scale(.985)",
+      "none"
+    ].map(transform => ({ transform, easing: "steps(1, end)" })),
+    { duration: 390, fill: "both" });
   }
 
   async function closeLetter() {
@@ -164,14 +164,14 @@ document.addEventListener("DOMContentLoaded", () => {
     closing = true;
     unfold.pause();
     playSound(fold);
-    if (!reducedMotion.matches) {
-      for (const animation of motion) animation.playbackRate = -1.25;
-      for (const animation of motion) animation.play();
-      await Promise.all(motion.map(animation => animation.finished));
+    if (motion && !reducedMotion.matches) {
+      motion.playbackRate = -1.3;
+      motion.play();
+      await motion.finished;
     }
     letter.close();
-    for (const animation of motion) animation.cancel();
-    motion = [];
+    motion?.cancel();
+    motion = null;
     closing = false;
   }
 
