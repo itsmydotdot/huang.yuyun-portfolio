@@ -1,248 +1,290 @@
-// Each item is a loose print. The spread and the enlarged view share one cursor.
 function createAlbum(playSound, reducedMotion) {
-  const book = document.querySelector("#album");
+  const album = document.querySelector("#album");
+  const paper = album.querySelector(".scroll-window");
+  const scroller = album.querySelector("#collection");
+  const gallery = scroller.querySelector(".gallery");
+  const tabs = album.querySelectorAll("[data-medium]");
+  const top = album.querySelector(".roll-start");
+  const bottom = album.querySelector(".roll-end");
+  const up = top.querySelector("button.roll-arrow");
+  const down = bottom.querySelector("button.roll-arrow");
   const viewer = document.querySelector("#art-view");
-  const spread = book.querySelector(".spread");
   const stage = viewer.querySelector(".art-stage");
-  const tabs = book.querySelectorAll("[data-medium]");
   const template = document.querySelector("#artwork");
-  const single = matchMedia("(max-aspect-ratio: 1/1), (max-width: 620px)");
-  const collections = {
-    digital: artworks.digital.filter(item => item.src),
-    traditional: artworks.traditional.filter(item => item.src)
-  };
-  const positions = { digital: 0, traditional: 0 };
-  let medium = "digital";
-  let busy = false;
-  let revision = 0;
+  const collections = { ...artworks };
+  const offsets = { digital: 0, traditional: 0 };
   const turn = new Audio("assets/fold-open.wav");
   const close = new Audio("assets/fold-close.wav");
   const peel = new Audio("assets/peel.wav");
+  let medium = "digital";
+  let selected = 0;
+  let peeling = false;
+  let closing = false;
+  let rolling;
 
-  const count = () => single.matches ? 1 : 2;
-  const first = () => Math.floor(positions[medium] / count()) * count();
-  const number = n => String(n).padStart(2, "0");
-
-  function animate(element, frames, duration) {
-    if (reducedMotion.matches) return Promise.resolve();
-    return element.animate(frames, { duration, easing: "steps(7)" }).finished.catch(error => {
-      if (error.name !== "AbortError") throw error;
+  // Both ends follow the same moving clip edge. Photographs stay at full size.
+  async function roll(opening) {
+    rolling?.cancel();
+    if (reducedMotion.matches) return;
+    // Drive both rollers and the visible paper from a single stepped distance.
+    // Independent transform and clip animations can drift on busy frames.
+    const scroll = top.parentElement;
+    const travel = (scroll.clientHeight - top.offsetHeight) / 2;
+    const frames = Array.from({length: 11}, (_, i) => ({
+      "--wound": (opening ? 10 - i : i) * travel / 10 + "px",
+      easing: "steps(1, end)"
+    }));
+    const animation = scroll.animate(frames, {
+      duration: opening ? 530 : 360,
+      fill: "both"
     });
+    rolling = animation;
+    try {
+      await animation.finished;
+    } catch (error) {
+      if (error.name !== "AbortError") throw error;
+    } finally {
+      if (opening) animation.cancel();
+    }
   }
 
-  function updateNav(dialog) {
-    const total = collections[medium].length;
-    const index = dialog === viewer ? positions[medium] : first();
-    const end = Math.min(total, index + (dialog === viewer ? 1 : count()));
-    const range = end === index + 1 ? number(end) : number(index + 1) + "–" + number(end);
-    dialog.querySelector("output").textContent = total ? range + " / " + number(total) : "";
-    dialog.querySelector(".previous").disabled = index === 0;
-    dialog.querySelector(".next").disabled = end >= total;
+  function updateRolls() {
+    const y = scroller.scrollTop;
+    const max = scroller.scrollHeight - scroller.clientHeight;
+    const progress = max ? Math.max(0, Math.min(1, y / max)) : .5;
+    up.disabled = y < 2;
+    down.disabled = y >= max - 2;
+    if (reducedMotion.matches) return;
+    // Transfer the paper from the lower roll to the upper roll as it moves.
+    top.style.setProperty("--thickness", .84 + .28 * progress);
+    bottom.style.setProperty("--thickness", 1.12 - .28 * progress);
+    const rotation = 360 * y / (Math.PI * top.offsetHeight);
+    for (const end of [top, bottom]) {
+      end.style.setProperty("--feed", -y + "px");
+      end.style.setProperty("--spin", (end === top ? rotation : -rotation) + "deg");
+    }
   }
 
-  function makePrint(index, large = false, flipped = false) {
-    const item = collections[medium][index];
+  function makePrint(item, index, large = false) {
     const work = template.content.firstElementChild.cloneNode(true);
     const print = work.querySelector(".print");
     const image = work.querySelector(".face img");
-    const credit = work.querySelector(".credit");
     const flip = work.querySelector(".flip");
-    const caption = [item.source, item.title].filter(Boolean).join(" — ");
+    work.style.setProperty("--ratio", item.width / item.height);
     image.alt = item.alt;
-    // Size the print and its tape before the full-resolution file arrives.
-    print.style.setProperty("--ratio", item.width / item.height);
+    image.width = item.width;
+    image.height = item.height;
+    image.loading = large || index < 4 ? "eager" : "lazy";
     image.src = item.src;
-    credit.querySelector(".kind").textContent = item.kind || "Fan art";
-    credit.querySelector("strong").textContent = item.source || item.title;
-    credit.querySelector(".detail").textContent = item.source ? item.title : "";
-    function setSide(back) {
-      work.classList.toggle("is-flipped", back);
-      flip.setAttribute("aria-pressed", String(back));
-      flip.querySelector("span").textContent = back ? "View art" : (item.source ? "Flip for source" : "Flip for title");
-      print.setAttribute("aria-label", (large ? "Back to book. " : "Enlarge. ") + (back ? caption : item.alt));
+    print.setAttribute("aria-label", (large ? "Back to scroll. " : "Enlarge. ") + item.alt);
+    if (large || !item.source) {
+      flip.remove();
+      work.querySelector(".credit").remove();
+    } else {
+      const source = work.querySelector(".credit strong");
+      source.textContent = item.source;
+      source.classList.toggle("long", item.source.length > 50);
+      flip.title = "Flip for source";
+      flip.addEventListener("click", () => {
+        const back = work.classList.toggle("is-flipped");
+        flip.setAttribute("aria-pressed", String(back));
+        flip.title = back ? "View art" : "Flip for source";
+        flip.querySelector("span").textContent = flip.title;
+        print.setAttribute("aria-label", "Enlarge. " + (back ? item.source : item.alt));
+        playSound(turn);
+      });
     }
-    setSide(flipped);
-    flip.addEventListener("click", () => {
-      setSide(!work.classList.contains("is-flipped"));
-      playSound(turn);
-    });
-    print.addEventListener("click", () => large ? returnToBook() : enlarge(index, work));
+    print.addEventListener("click", () => large ? returnToScroll() : enlarge(index, work));
     return work;
   }
 
-  function page(index) {
-    const leaf = document.createElement("div");
-    leaf.className = "album-page";
+  // Place the next print in the shortest column, in reading order.
+  // Dimensions come from the originals, so image downloads never shift the collage.
+  function layout() {
+    const width = gallery.clientWidth;
     const items = collections[medium];
-    if (items[index]) {
-      leaf.append(makePrint(index));
-    } else if (!items.length) {
-      const note = medium === "digital" ? "Fan art coming soon." : "Traditional drawings coming soon.";
-      const art = medium === "digital" ? "rabbit" : "alter-ego";
-      const title = '<svg viewBox="458 480 440 164" aria-label="Illustration"><use href="#illustration-ink"/></svg>';
-      const picture = '<img src="assets/' + art + '.svg" alt="">';
-      const content = single.matches ? title + picture + note : index === 0 ? title + note : picture;
-      leaf.innerHTML = '<div class="blank-page">' + content + '</div>';
-    } else {
-      leaf.innerHTML = '<div class="blank-page"><img src="assets/favicon.svg" alt=""></div>';
-    }
-    return leaf;
+    if (!width || !items.length) return;
+    const columns = width >= 680 ? 3 : 2;
+    const slot = width / columns;
+    const gap = Math.max(28, slot * .15);
+    const ends = Array(columns).fill(0);
+    items.forEach((item, index) => {
+      // Favour left-to-right reading when two columns end at similar heights.
+      const column = ends.findIndex(end => end <= Math.min(...ends) + slot / 3);
+      const work = gallery.children[index];
+      const scale = columns === 3 ? [.91, .89, .83] : [.91, .87];
+      const size = slot * (scale[column] + [-.02, .01, 0, .02, -.01, 0][index % 6]);
+      const y = ends[column] + (index === 1 ? gap * .4 : 0);
+      work.style.width = size + "px";
+      work.style.left = (slot * column + (slot - size) / 2) + "px";
+      work.style.top = y + "px";
+      ends[column] = y + size * item.height / item.width + gap;
+    });
+    gallery.style.height = Math.ceil(Math.max(...ends) - gap) + "px";
   }
 
-  function renderBook() {
-    revision++;
-    spread.replaceChildren(...Array.from({length: count()}, (_, i) => page(first() + i)));
+  function render() {
+    const items = collections[medium];
     for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.medium === medium));
-    updateNav(book);
+    gallery.replaceChildren(...items.map((item, index) => makePrint(item, index)));
+    gallery.style.height = "";
+    if (!items.length) {
+      gallery.innerHTML = '<div class="blank-page"><img src="assets/alter-ego.svg" alt="">Traditional drawings coming soon.</div>';
+    }
+    layout();
+    scroller.scrollTop = offsets[medium];
+    updateRolls();
   }
 
-  async function turnTo(nextMedium, index, forward) {
-    if (busy || book.dataset.closing) return;
-    busy = true;
-    const previous = [...spread.children];
-    medium = nextMedium;
-    positions[medium] = index;
-    renderBook();
-    const version = revision;
-    playSound(turn);
-    if (!reducedMotion.matches) {
-      const moving = document.createElement("div");
-      moving.className = "turning-page";
-      moving.inert = true;
-      // Keep the old stationary leaf underneath until the rotating leaf lands.
-      const incoming = spread.children[single.matches || forward ? 0 : 1];
-      const outgoing = previous[single.matches || !forward ? 0 : 1];
-      const stationary = previous[forward ? 0 : 1];
-      if (!single.matches) incoming.replaceWith(stationary);
-      moving.append(...(forward ? [incoming, outgoing] : [outgoing, incoming]));
-      spread.append(moving);
-      const frames = [{transform: "rotateY(0deg)"}, {transform: "rotateY(-180deg)"}];
-      await animate(moving, forward ? frames : frames.reverse(), 385);
-      if (version === revision) {
-        moving.remove();
-        if (single.matches) spread.append(incoming);
-        else stationary.replaceWith(incoming);
-      }
-    }
-    busy = false;
+  function showImage() {
+    const items = collections[medium];
+    const item = items[selected];
+    stage.replaceChildren(makePrint(item, selected, true));
+    viewer.querySelector(".source").textContent = item.source || "";
+    viewer.querySelector("output").textContent = (selected + 1) + " / " + items.length;
+    viewer.querySelector(".previous").disabled = selected === 0;
+    viewer.querySelector(".next").disabled = selected === items.length - 1;
   }
 
   async function enlarge(index, work) {
-    if (busy || book.dataset.closing) return;
-    busy = true;
-    positions[medium] = index;
+    if (peeling || closing) return;
+    peeling = true;
     if (!work.classList.contains("is-flipped")) {
       playSound(peel);
       work.classList.add("peeling");
       await Promise.allSettled(work.querySelector(".tape").getAnimations().map(a => a.finished));
     }
-    if (book.open && !book.dataset.closing && work.isConnected) {
-      const start = work.querySelector(".print").getBoundingClientRect();
-      const large = makePrint(index, true, work.classList.contains("is-flipped"));
-      const print = large.querySelector(".print");
-      stage.replaceChildren(large);
-      updateNav(viewer);
-      viewer.showModal();
-      const end = print.getBoundingClientRect();
-      const x = start.left + start.width / 2 - end.left - end.width / 2;
-      const y = start.top + start.height / 2 - end.top - end.height / 2;
-      await animate(print, [{ transform: "translate("+x+"px,"+y+"px) scale("+start.width/end.width+")" },
-        { transform: "none" }], 240);
-    }
+    peeling = false;
     work.classList.remove("peeling");
-    busy = false;
+    if (closing || !album.open || !work.isConnected) return;
+    selected = index;
+    const start = work.querySelector(".print").getBoundingClientRect();
+    showImage();
+    viewer.showModal();
+    if (reducedMotion.matches) return;
+    const print = stage.querySelector(".print");
+    const end = print.getBoundingClientRect();
+    const x = start.left + start.width / 2 - end.left - end.width / 2;
+    const y = start.top + start.height / 2 - end.top - end.height / 2;
+    print.animate([
+      { transform: "translate(" + x + "px," + y + "px) scale(" + start.width/end.width + ")" },
+      { transform: "none" }
+    ], {duration: 240, easing: "steps(6)"});
   }
 
-  function returnToBook() {
+  function returnToScroll() {
     if (!viewer.open) return;
     viewer.close();
-    renderBook();
-    const selected = spread.children[positions[medium] - first()];
-    selected.querySelector(".print").focus({preventScroll:true});
+    const work = gallery.children[selected];
+    work.querySelector(".print").focus({preventScroll:true});
+    work.scrollIntoView({block:"nearest"});
   }
 
   function navigate(direction) {
-    if (busy || book.dataset.closing) return;
-    const index = viewer.open ? positions[medium] + direction : first() + direction * count();
+    const index = selected + direction;
     if (index < 0 || index >= collections[medium].length) return;
-    if (!viewer.open) return turnTo(medium, index, direction > 0);
     playSound(turn);
-    positions[medium] = index;
-    const next = makePrint(index, true);
-    stage.replaceChildren(next);
-    updateNav(viewer);
-    animate(next, [{opacity: .2, transform: "rotateY("+direction*55+"deg)"}, {opacity: 1, transform:"none"}], 230);
+    selected = index;
+    showImage();
+    if (!reducedMotion.matches) {
+      stage.firstElementChild.animate([
+        { opacity: .25, transform: "translateX(" + direction * 4 + "%)" },
+        { opacity: 1, transform: "none" }
+      ], {duration: 200, easing: "steps(5)"});
+    }
   }
 
-  async function closeBook() {
-    if (!book.open || book.dataset.closing) return;
-    book.dataset.closing = "true";
+  async function closeScroll() {
+    if (!album.open || closing) return;
+    closing = true;
     turn.pause();
     peel.pause();
     playSound(close);
-    await animate(book.querySelector(".sketchbook"), foldFrames.slice().reverse(), 320);
-    if (viewer.open) viewer.close();
-    book.close();
-    delete book.dataset.closing;
+    offsets[medium] = scroller.scrollTop;
+    await roll(false);
+    album.close();
+    closing = false;
   }
 
+  function scrollByScreen(direction) {
+    scroller.scrollBy({top: direction * scroller.clientHeight * .72, behavior: reducedMotion.matches ? "instant" : "smooth"});
+  }
+  up.onclick = () => scrollByScreen(-1);
+  down.onclick = () => scrollByScreen(1);
+  scroller.addEventListener("scroll", updateRolls, {passive:true});
+  new ResizeObserver(() => {
+    if (album.open) {
+      layout();
+      updateRolls();
+    }
+  }).observe(scroller);
+  album.addEventListener("keydown", event => {
+    if (event.key === "PageDown" || event.key === "PageUp") {
+      event.preventDefault();
+      scrollByScreen(event.key === "PageDown" ? 1 : -1);
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      scroller.scrollTop = event.key === "Home" ? 0 : scroller.scrollHeight;
+    } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      event.preventDefault();
+      scroller.scrollBy(0, event.key === "ArrowUp" ? -65 : 65);
+    }
+  });
   for (const tab of tabs) {
     tab.addEventListener("click", () => {
-      const name = tab.dataset.medium;
-      if (medium !== name) turnTo(name, positions[name], name === "traditional");
+      if (closing || medium === tab.dataset.medium) return;
+      offsets[medium] = scroller.scrollTop;
+      medium = tab.dataset.medium;
+      playSound(turn);
+      render();
+      roll(true);
     });
   }
-  for (const dialog of [book,viewer]) {
-    const dismiss = dialog === book ? closeBook : returnToBook;
+
+  for (const dialog of [album, viewer]) {
+    const dismiss = dialog === album ? closeScroll : returnToScroll;
     dialog.querySelector(".album-close").addEventListener("click", dismiss);
-    dialog.querySelector(".previous").addEventListener("click", () => navigate(-1));
-    dialog.querySelector(".next").addEventListener("click", () => navigate(1));
     dialog.addEventListener("cancel", event => { event.preventDefault(); dismiss(); });
     dialog.addEventListener("click", event => {
-      if (event.target === dialog || event.target === stage || event.target.classList.contains("mount")) {
-        if (dialog === viewer || event.target === dialog) dismiss();
-      }
+      if (event.target === dialog || event.target === stage || event.target.classList.contains("mount")) dismiss();
     });
-    dialog.addEventListener("keydown", event => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        event.preventDefault();
-        navigate(event.key === "ArrowLeft" ? -1 : 1);
-      }
-    });
-    let start;
-    dialog.addEventListener("touchstart", event => {
-      start = event.touches.length === 1 ? event.touches[0] : null;
-    }, {passive:true});
-    dialog.addEventListener("touchend", event => {
-      if (!start) return;
-      const end = event.changedTouches[0];
-      const dx = end.clientX - start.clientX;
-      if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.4) navigate(dx<0?1:-1);
-      start = null;
-    }, {passive:true});
   }
-  single.addEventListener("change", () => { if (book.open) renderBook(); });
+  viewer.querySelector(".previous").onclick = () => navigate(-1);
+  viewer.querySelector(".next").onclick = () => navigate(1);
+  viewer.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      navigate(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  let start;
+  viewer.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  viewer.addEventListener("touchend", event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.4) navigate(dx<0?1:-1);
+    start = null;
+  }, {passive:true});
 
-  const foldFrames = [
-    {transform:"perspective(1600px) rotateX(58deg) rotateZ(-6deg) scale(.65)", opacity:.1},
-    {transform:"perspective(1600px) rotateX(0deg) rotateZ(0deg) scale(1)", opacity:1}
-  ];
   return {
     preview(items) {
-      if (busy || book.dataset.closing) return;
+      if (peeling || closing || viewer.open) return false;
       collections.digital = items;
-      positions.digital = 0;
+      offsets.digital = 0;
       medium = "digital";
-      if (book.open) renderBook();
+      if (album.open) render();
       else this.open();
       return true;
     },
     open() {
-      if (book.open) return;
-      renderBook();
-      book.showModal();
+      if (album.open) return;
+      album.showModal();
+      render();
       playSound(turn);
-      animate(book.querySelector(".sketchbook"), foldFrames, 390);
+      roll(true);
     }
   };
 }

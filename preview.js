@@ -8,7 +8,7 @@ export function preview(album) {
     <button type="button">Choose images</button>
     <button type="button" hidden>Save ZIP</button>
     <input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" multiple hidden>`;
-  document.querySelector(".sketchbook").append(toolbar);
+  document.querySelector(".parchment").append(toolbar);
   const input = toolbar.querySelector("input");
   const note = toolbar.querySelector("span");
   const [choose, save] = toolbar.querySelectorAll("button");
@@ -30,8 +30,8 @@ export function preview(album) {
       try {
         await image.decode();
         const { naturalWidth: width, naturalHeight: height } = image;
-        const title = "Drawing " + (items.length + 1);
-        items.push({ src, file, width, height, title, alt: title, kind: "Local preview" });
+        const alt = "Local illustration " + (items.length + 1);
+        items.push({ src, file, width, height, alt });
       } catch {
         URL.revokeObjectURL(src);
       }

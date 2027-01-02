@@ -1,3 +1,5 @@
+:root { --pencil-blue: #747e91; }
+
 body {
   margin: 0;
   background: #f5f1e8 url("assets/paper.webp") repeat;
@@ -98,7 +100,7 @@ body {
   right: clamp(6px, 1.2vw, 28px);
   border: 0;
   background: transparent;
-  color: #747e91;
+  color: var(--pencil-blue);
   padding: 4px;
   width: clamp(52px, 5.6vw, 100px);
   cursor: pointer;
