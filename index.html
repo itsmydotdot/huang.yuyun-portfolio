@@ -11,10 +11,10 @@
   <link rel="preload" href="assets/parchment.webp" as="image">
   <link rel="preload" href="assets/special-elite.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=18">
-  <link rel="stylesheet" href="album.css?v=3">
+  <link rel="stylesheet" href="album.css?v=4">
   <script defer src="artworks.js?v=3"></script>
-  <script defer src="album.js?v=3"></script>
-  <script src="script.js?v=17"></script>
+  <script defer src="album.js?v=4"></script>
+  <script src="script.js?v=18"></script>
 </head>
 <body id="top">
   <audio id="hover-sound" preload="auto" src="assets/bounce.wav"></audio>
@@ -415,7 +415,27 @@
   </dialog>
   <dialog id="album" aria-label="Illustration scroll">
     <div class="parchment">
+      <svg class="ink-filter" width="0" height="0" aria-hidden="true">
+        <defs>
+          <pattern id="scroll-stock" width="425" height="425" patternUnits="userSpaceOnUse">
+            <rect width="425" height="425" stroke="none" fill="#fae9bf"/>
+            <image href="assets/paper.webp" width="425" height="425" preserveAspectRatio="none" opacity=".55" style="mix-blend-mode:multiply"/>
+          </pattern>
+          <g id="rolled-paper">
+            <path stroke="none" fill="url(#scroll-stock)" d="M20 5Q91 3 156 6Q254 7 350 4C399 3 466 6 519 5Q534 5 534 23Q536 42 521 43C424 39 343 46 245 43Q137 39 19 44C-1 44 1 5 20 5Z"/>
+            <path stroke="none" fill="#d7ba79" opacity=".48" d="M15 34Q99 39 191 36L179 39Q303 37 362 40L510 35L522 42Q446 40 404 43L257 43L155 41L27 44Z"/>
+            <path fill="#e5cd96" d="M20 5C39 3 40 42 21 44C2 46 -1 7 20 5Z"/>
+            <path d="M21 5Q84 3 135 6C224 9 273 4 345 4C420 2 442 7 517 5Q533 4 534 23Q536 42 521 43C440 39 346 45 270 43Q166 40 125 42L23 44"/>
+            <path class="coil-line" stroke-width="2.5" d="M17 43C6 36 10 13 21 14C32 14 32 36 22 35Q15 34 18 25Q20 20 22 26"/>
+            <path stroke-width="2.5" d="M515 6C502 11 504 36 513 42"/>
+            <path stroke-width="1.55" d="M39 12L77 10M56 11L111 12M331 39Q355 36 404 38M441 10L475 11M490 11L498 11M34 39L83 38M501 35L505 28M495 35L499 29M489 36L492 31M485 35L486 33"/>
+            <path stroke-width="2.6" d="M-4 7L-12 -2M2 1L0 -10M-7 16L-18 13"/>
+            <path stroke-width="1.4" d="M108 4L161 5M319 44L351 44M419 41L447 41M526 8Q536 14 532 33"/>
+          </g>
+        </defs>
+      </svg>
       <div class="roll-start">
+        <img class="peeking" src="assets/favicon.svg" alt="">
         <div class="paper-tabs" role="group" aria-label="Illustration medium">
           <button type="button" data-medium="digital" aria-pressed="true">Digital</button>
           <button type="button" data-medium="traditional" aria-pressed="false">Traditional</button>
@@ -424,18 +444,26 @@
           <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 9Q19 23 34 34M34 8Q29 15 11 35M12 9L19 20"/></svg>
         </button>
         <div class="roller">
+          <svg class="coil" viewBox="0 0 540 48" preserveAspectRatio="none" aria-hidden="true"><use href="#rolled-paper"/></svg>
           <button class="roll-arrow" type="button" aria-label="Scroll up" aria-controls="collection">
             <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M4 19L24 5Q35 12 44 19M12 14L23 5"/></svg>
           </button>
         </div>
       </div>
       <div class="scroll-window">
+        <svg class="ragged" viewBox="0 0 500 720" preserveAspectRatio="none" aria-hidden="true">
+          <path stroke="none" fill="url(#scroll-stock)" d="M7 4Q11 114 7 159L9 254Q4 346 8 408Q11 530 7 614L8 716L492 717Q489 655 493 554L491 491Q495 395 492 316Q489 284 492 205L490 109L493 4Z"/>
+          <path d="M7 4Q11 114 7 159L9 254Q4 346 8 408Q11 530 7 614L8 716M492 717Q489 655 493 554L491 491Q495 395 492 316Q489 284 492 205L490 109L493 4"/>
+          <path stroke-width="1.45" d="M6 62L7 123M11 322L11 359M7 530Q5 560 6 582M494 224L493 275M491 368L491 397M489 584L487 643"/>
+          <path stroke-width="1.8" d="M13 42L24 29M18 46L26 36M21 50L25 45M475 682L485 672M471 679L482 665M473 670L479 663"/>
+        </svg>
         <div id="collection" role="region" aria-label="Illustrations" tabindex="0">
           <div class="gallery"></div>
         </div>
       </div>
       <div class="roll-end">
         <div class="roller">
+          <svg class="coil" viewBox="0 0 540 48" preserveAspectRatio="none" aria-hidden="true"><use href="#rolled-paper"/></svg>
           <button class="roll-arrow" type="button" aria-label="Scroll down" aria-controls="collection">
             <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M4 5Q14 11 24 19L44 4M23 19L34 12"/></svg>
           </button>

@@ -254,10 +254,11 @@ function redraw(path, amount) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const desktop = matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)");
-  const strokes = [...document.querySelectorAll(".drawing path:not(.ring)")].map(path => {
+  const strokes = [...document.querySelectorAll(".drawing path:not(.ring), #rolled-paper path")].map(path => {
     const d = path.getAttribute("d");
-    const width = parseFloat(getComputedStyle(path).strokeWidth);
-    const amount = path.hasAttribute("data-char") ? .5 : 1.35;
+    const roll = path.closest("#rolled-paper");
+    const width = roll ? Number(path.getAttribute("stroke-width") || 3) : parseFloat(getComputedStyle(path).strokeWidth);
+    const amount = roll ? .8 : path.hasAttribute("data-char") ? .5 : 1.35;
     const frames = Array.from({length: 4}, () => ({
       d: redraw(d, amount),
       width: (width * (.94 + Math.random() * .12)).toFixed(2)

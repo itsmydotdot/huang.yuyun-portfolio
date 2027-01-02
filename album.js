@@ -1,6 +1,5 @@
 function createAlbum(playSound, reducedMotion) {
   const album = document.querySelector("#album");
-  const paper = album.querySelector(".scroll-window");
   const scroller = album.querySelector("#collection");
   const gallery = scroller.querySelector(".gallery");
   const tabs = album.querySelectorAll("[data-medium]");
@@ -30,12 +29,14 @@ function createAlbum(playSound, reducedMotion) {
     // Independent transform and clip animations can drift on busy frames.
     const scroll = top.parentElement;
     const travel = (scroll.clientHeight - top.offsetHeight) / 2;
-    const frames = Array.from({length: 11}, (_, i) => ({
-      "--wound": (opening ? 10 - i : i) * travel / 10 + "px",
+    // A few unevenly spaced exposures, with a small recoil as the paper settles.
+    const poses = opening ? [1, .87, .54, .23, .06, 0, .018, 0] : [0, .04, .24, .64, .9, 1];
+    const frames = poses.map(fraction => ({
+      "--wound": fraction * travel + "px",
       easing: "steps(1, end)"
     }));
     const animation = scroll.animate(frames, {
-      duration: opening ? 530 : 360,
+      duration: opening ? 550 : 350,
       fill: "both"
     });
     rolling = animation;
@@ -55,14 +56,13 @@ function createAlbum(playSound, reducedMotion) {
     up.disabled = y < 2;
     down.disabled = y >= max - 2;
     if (reducedMotion.matches) return;
-    // Transfer the paper from the lower roll to the upper roll as it moves.
-    top.style.setProperty("--thickness", .84 + .28 * progress);
-    bottom.style.setProperty("--thickness", 1.12 - .28 * progress);
-    const rotation = 360 * y / (Math.PI * top.offsetHeight);
-    for (const end of [top, bottom]) {
-      end.style.setProperty("--feed", -y + "px");
-      end.style.setProperty("--spin", (end === top ? rotation : -rotation) + "deg");
-    }
+    // Keep wheel and touch scrolling native. The drawn ends change in steps.
+    const frame = Math.round(progress * 8);
+    const spin = Math.round(y / 20) * 40;
+    top.style.setProperty("--spin", spin + "deg");
+    bottom.style.setProperty("--spin", -spin + "deg");
+    top.style.setProperty("--thickness", .91 + .022 * frame);
+    bottom.style.setProperty("--thickness", 1.09 - .022 * frame);
   }
 
   function makePrint(item, index, large = false) {
@@ -98,26 +98,36 @@ function createAlbum(playSound, reducedMotion) {
     return work;
   }
 
-  // Place the next print in the shortest column, in reading order.
-  // Dimensions come from the originals, so image downloads never shift the collage.
+  // A fixed arrangement keeps the same neighbours and tilt when a visitor
+  // returns. Each placement gives the width, centre, rotation and extra gap.
+  const placements = [
+    [39, 26, -7, 0], [34, 74, 6, 12],
+    [36, 30, 5, 0], [40, 73, -4, 5],
+    [31, 23, -5, 3], [35, 69, 8, 1],
+    [36, 29, 4, 2], [33, 77, -8, 0],
+    [40, 26, -4, 4], [35, 72, 6, 1],
+    [35, 30, -8, 2], [38, 74, 3, 4],
+    [33, 24, 7, 1], [36, 69, -5, 0],
+    [34, 29, -6, 3], [39, 74, 5, 1]
+  ];
+
   function layout() {
     const width = gallery.clientWidth;
     const items = collections[medium];
     if (!width || !items.length) return;
-    const columns = width >= 680 ? 3 : 2;
-    const slot = width / columns;
-    const gap = Math.max(28, slot * .15);
-    const ends = Array(columns).fill(0);
+    const unit = width / 100;
+    const ends = [0, 0];
+    const gap = Math.max(32, 8 * unit);
     items.forEach((item, index) => {
-      // Favour left-to-right reading when two columns end at similar heights.
-      const column = ends.findIndex(end => end <= Math.min(...ends) + slot / 3);
+      const [scale, centre, angle, space] = placements[index % placements.length];
+      const column = index % 2;
       const work = gallery.children[index];
-      const scale = columns === 3 ? [.91, .89, .83] : [.91, .87];
-      const size = slot * (scale[column] + [-.02, .01, 0, .02, -.01, 0][index % 6]);
-      const y = ends[column] + (index === 1 ? gap * .4 : 0);
+      const size = scale * unit;
+      const y = Math.max(ends[column], ends[1 - column] - width * .57) + space * unit;
       work.style.width = size + "px";
-      work.style.left = (slot * column + (slot - size) / 2) + "px";
+      work.style.left = (centre - scale / 2) * unit + "px";
       work.style.top = y + "px";
+      work.style.rotate = angle + "deg";
       ends[column] = y + size * item.height / item.width + gap;
     });
     gallery.style.height = Math.ceil(Math.max(...ends) - gap) + "px";
@@ -206,9 +216,34 @@ function createAlbum(playSound, reducedMotion) {
     closing = false;
   }
 
-  function scrollByScreen(direction) {
-    scroller.scrollBy({top: direction * scroller.clientHeight * .72, behavior: reducedMotion.matches ? "instant" : "smooth"});
+  // Arrow presses advance in a few beats. Wheel, swipe and key input can
+  // interrupt immediately and remain under the visitor's direct control.
+  let advanceTimer;
+  function stopAdvance() {
+    clearTimeout(advanceTimer);
   }
+  function scrollByScreen(direction) {
+    stopAdvance();
+    const start = scroller.scrollTop;
+    const max = scroller.scrollHeight - scroller.clientHeight;
+    const end = Math.max(0, Math.min(max, start + direction * scroller.clientHeight * .72));
+    const steps = reducedMotion.matches ? [1] : [.12, .41, .73, .92, 1];
+    function advance() {
+      scroller.scrollTop = start + (end - start) * steps.shift();
+      if (steps.length) advanceTimer = setTimeout(advance, 57);
+    }
+    advance();
+  }
+  for (const event of ["pointerdown", "keydown", "cancel", "close"]) {
+    album.addEventListener(event, stopAdvance);
+  }
+  // Keep the narrower scroll usable when the pointer is in the margins.
+  album.addEventListener("wheel", event => {
+    stopAdvance();
+    if (event.ctrlKey || scroller.contains(event.target)) return;
+    const unit = [1, 16, scroller.clientHeight][event.deltaMode];
+    scroller.scrollTop += event.deltaY * unit;
+  }, {passive:true});
   up.onclick = () => scrollByScreen(-1);
   down.onclick = () => scrollByScreen(1);
   scroller.addEventListener("scroll", updateRolls, {passive:true});
