@@ -8,8 +8,10 @@
   <title>Yuyun Huang — Portfolio</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="styles.css?v=14">
-  <script src="script.js?v=13"></script>
+  <link rel="preload" href="assets/parchment.webp" as="image">
+  <link rel="preload" href="assets/special-elite.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=15">
+  <script src="script.js?v=14"></script>
 </head>
 <body id="top">
   <audio id="hover-sound" preload="auto" src="assets/bounce.wav"></audio>
@@ -89,25 +91,33 @@
             </g>
           </svg>
         </button>
-        <button type="button" class="about-link" data-trigger="about" aria-pressed="false" aria-label="About">
+        <button type="button" class="about-link" data-trigger="about" aria-haspopup="dialog" aria-controls="letter" aria-pressed="false" aria-label="About">
           <svg viewBox="180 720 255 175" aria-hidden="true">
             <path class="ring" pathLength="1" d="M343 913C227 935 140 890 142 826C144 755 237 696 332 695C431 694 486 741 475 810C466 868 372 919 277 916Q197 925 154 879"/>
-            <g>
+            <g id="about-ink">
               <path d="M195 844L247 735L260 877M199 809L252 811M277 761L278 864M276 761Q328 761 267 805C300 800 325 824 259 843M309 792Q318 780 329 791C337 807 326 846 314 837Q304 828 311 793M345 792Q338 847 356 841Q370 842 367 773M370 743Q396 747 418 738M400 744L390 879"/>
               <path stroke-width="3" d="M196 845L226 780M246 737L249 762M278 762L276 804M346 793L344 826M401 748L395 818"/>
             </g>
           </svg>
         </button>
-        <button type="button" class="contact" data-trigger="contact" aria-pressed="false" aria-label="Contact">
+        <button type="button" class="contact" data-trigger="contact" aria-haspopup="dialog" aria-controls="letter" aria-pressed="false" aria-label="Contact">
           <svg viewBox="591 825 340 175" aria-hidden="true">
             <path class="ring" pathLength="1" d="M819 1013C674 1042 556 1007 548 939C539 857 646 811 742 805C871 796 980 820 980 897C980 986 847 1019 730 1020Q639 1041 579 986"/>
-            <g>
+            <g id="contact-ink">
               <path d="M648 853C597 829 603 943 625 978Q636 988 653 978M656 892C668 879 694 900 688 919Q685 950 660 940Q649 936 655 895M714 944Q714 901 707 865L747 951Q754 873 742 868M751 858L795 855M780 858L782 961M802 940Q820 868 826 867L835 948M808 916L830 905M873 873C838 869 834 955 878 931M870 846L913 843M898 845Q902 936 895 983"/>
               <path stroke-width="3" d="M623 974Q629 986 649 981M751 856L795 857M779 859L780 925M803 938L819 883M829 898L837 948M898 846L901 901"/>
             </g>
           </svg>
         </button>
       </div>
+      <button class="open-letter" type="button" aria-haspopup="dialog" aria-controls="letter" hidden>
+        <svg viewBox="0 0 145 65" aria-hidden="true">
+          <g stroke-width="3.3">
+            <path d="M24 10C12 3 0 44 16 43C31 42 36 10 24 10ZM38 23L34 54M37 31C47 11 60 26 49 38Q43 43 37 38M60 35C84 30 68 16 61 31Q56 49 74 39M82 23L80 41Q93 12 96 27L96 40"/>
+            <path d="M109 36L135 11M117 12L136 10L134 29M7 57Q47 50 102 50"/>
+          </g>
+        </svg>
+      </button>
       <button type="button" class="rabbit" aria-label="Replay the rabbit’s greeting">
         <svg viewBox="960 320 950 720" aria-hidden="true">
           <g data-pose="idle" fill="none" stroke="#282624" stroke-width="5.0" stroke-linejoin="round" stroke-linecap="round">
@@ -344,5 +354,53 @@
       </div>
     </div>
   </main>
+  <dialog id="letter">
+    <div class="sheet">
+      <div class="leaf first">
+        <section class="bio">
+          <h2 id="about-title">
+            <span class="visually-hidden">ABOUT</span>
+            <svg viewBox="180 720 255 175" aria-hidden="true"><use href="#about-ink"/></svg>
+          </h2>
+          <p>I'm Yuyun Huang, an illustrator currently studying International Communications at the University of Nottingham Ningbo China.</p>
+          <p>The rabbit with glasses is my online alter ego.</p>
+        </section>
+        <section class="address">
+          <h2 id="contact-title">
+            <span class="visually-hidden">CONTACT</span>
+            <svg viewBox="591 825 340 175" aria-hidden="true"><use href="#contact-ink"/></svg>
+          </h2>
+          <p>I do read my emails.</p>
+          <svg class="mail" viewBox="0 0 260 166" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g filter="url(#pencil)">
+              <path d="M60 81Q82 75 119 81L201 76L199 151Q142 155 62 152Z"/>
+              <path d="M62 82Q97 108 131 124L198 78M64 150L112 115M151 113Q175 127 197 149"/>
+              <path d="M88 78Q80 67 98 53Q95 16 107 14Q124 10 120 47L134 45Q139 4 153 11Q167 15 156 53Q174 62 168 78M107 71L113 63M119 70L125 63M123 67L136 66M137 67C139 51 160 59 155 70Q145 82 137 67Z"/>
+              <path stroke="#7b783c" d="M49 87L31 78M46 98L15 97M49 108L32 114M207 62L218 45M214 73L240 62M220 85L237 86"/>
+            </g>
+          </svg>
+        </section>
+      </div>
+      <div class="turn">
+        <div class="leaf second">
+          <img class="bio portrait" src="assets/alter-ego.svg" alt="Yuyun’s rabbit alter ego striking a pose with one paw on her head.">
+          <dl class="address">
+            <dt>Primary</dt>
+            <dd><a href="mailto:huang.yuyun@outlook.com">huang.yuyun@outlook.com</a></dd>
+            <dt>University</dt>
+            <dd><a href="mailto:hnyyh22@nottingham.edu.cn">hnyyh22@nottingham.edu.cn</a></dd>
+            <dt>Phone</dt>
+            <dd><a href="tel:+8618958325990">+86 189 5832 5990</a></dd>
+          </dl>
+        </div>
+        <div class="leaf reverse" aria-hidden="true"></div>
+      </div>
+      <button class="fold-close" type="button" aria-label="Close" autofocus>
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <path d="M10 9Q19 23 34 34M34 8Q29 15 11 35M12 9L19 20" filter="url(#pencil)"/>
+        </svg>
+      </button>
+    </div>
+  </dialog>
 </body>
 </html>

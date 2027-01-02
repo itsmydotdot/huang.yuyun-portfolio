@@ -7,6 +7,8 @@ if (!reducedMotion.matches) {
 document.addEventListener("DOMContentLoaded", () => {
   const drawing = document.querySelector(".drawing");
   const labels = drawing.querySelectorAll("[data-trigger]");
+  const openLetter = drawing.querySelector(".open-letter");
+  const letter = document.querySelector("#letter");
   const poses = drawing.querySelectorAll("[data-pose]");
   let activePose = "idle";
   const greeting = drawing.querySelector(".greeting");
@@ -68,6 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     stop();
     if (activePose === "idle") resumeAt = index ?? introLetters.length;
     activePose = name;
+    openLetter.hidden = true;
     for (const label of labels) {
       label.setAttribute("aria-pressed", String(label.dataset.trigger === name));
     }
@@ -91,6 +94,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Reuse a single sound so a quick sweep across the labels can't stack sounds.
   const hoverSound = document.querySelector("#hover-sound");
+  const unfold = new Audio("assets/fold-open.wav");
+  const fold = new Audio("assets/fold-close.wav");
   const soundToggle = drawing.querySelector(".sound-toggle");
   let soundEnabled = false;
 
@@ -98,20 +103,74 @@ document.addEventListener("DOMContentLoaded", () => {
     soundEnabled = enabled;
     soundToggle.setAttribute("aria-pressed", String(enabled));
     soundToggle.title = enabled ? "Mute sound" : "Turn sound on";
-    if (!enabled) hoverSound.pause();
+    if (!enabled) [hoverSound, unfold, fold].forEach(sound => sound.pause());
   }
 
-  function playHoverSound() {
+  function playSound(sound) {
     if (!soundEnabled) return;
-    hoverSound.currentTime = 0;
-    hoverSound.play().catch(error => {
+    sound.currentTime = 0;
+    sound.play().catch(error => {
       if (error.name !== "AbortError") setSound(false);
     });
   }
 
   soundToggle.addEventListener("click", () => {
     setSound(!soundEnabled);
-    playHoverSound();
+    playSound(hoverSound);
+  });
+
+  const sheet = letter.querySelector(".sheet");
+  const flap = sheet.querySelector(".turn");
+  const closeButton = sheet.querySelector(".fold-close");
+  let motion = [];
+  let closing = false;
+
+  function showLetter(name) {
+    if (letter.open) return;
+    letter.dataset.page = name;
+    letter.setAttribute("aria-labelledby", name + "-title");
+    letter.showModal();
+    letter.scrollTop = 0;
+    hoverSound.pause();
+    playSound(unfold);
+    if (reducedMotion.matches) return;
+
+    // Rotate the second leaf around the crease, holding each drawing for a beat.
+    const flip = getComputedStyle(letter).getPropertyValue("--flip").trim();
+    const folded = flip.startsWith("rotateX") ? "0 25%" : "25% 0";
+    const timing = { duration: 460, easing: "steps(7, end)", fill: "both" };
+    motion = [
+      flap.animate([{ transform: flip }, { transform: flip, offset: .14 },
+        { transform: "none" }], timing),
+      sheet.animate([{ translate: folded, scale: .86 }, { translate: "0 0", scale: 1 }], timing),
+      closeButton.animate([{ opacity: 0 }, { opacity: 0, offset: .85 }, { opacity: 1 }], timing)
+    ];
+  }
+
+  async function closeLetter() {
+    if (closing || !letter.open) return;
+    closing = true;
+    unfold.pause();
+    playSound(fold);
+    if (!reducedMotion.matches) {
+      for (const animation of motion) animation.playbackRate = -1.25;
+      for (const animation of motion) animation.play();
+      await Promise.all(motion.map(animation => animation.finished));
+    }
+    letter.close();
+    for (const animation of motion) animation.cancel();
+    motion = [];
+    closing = false;
+  }
+
+  openLetter.addEventListener("click", () => showLetter(openLetter.dataset.page));
+  closeButton.addEventListener("click", closeLetter);
+  letter.addEventListener("cancel", event => {
+    event.preventDefault();
+    closeLetter();
+  });
+  letter.addEventListener("click", event => {
+    if (event.target === letter) closeLetter();
   });
 
   for (const label of labels) {
@@ -120,25 +179,37 @@ document.addEventListener("DOMContentLoaded", () => {
     label.addEventListener("pointerenter", event => {
       if (event.pointerType !== "mouse") return;
       showPose(name);
-      playHoverSound();
+      playSound(hoverSound);
     });
     label.addEventListener("pointerleave", event => {
       if (event.pointerType === "mouse" && activePose === name) showPose("idle");
     });
     label.addEventListener("click", event => {
+      const hasLetter = label.hasAttribute("aria-haspopup");
+      const touch = event.pointerType === "touch" || event.pointerType === "pen" ||
+        (!event.pointerType && event.detail > 0 && matchMedia("(hover: none)").matches);
+      if (hasLetter && (!touch || activePose === name)) {
+        showLetter(name);
+        return;
+      }
       if (activePose === name) {
         if (event.pointerType !== "mouse") showPose("idle");
         return;
       }
       showPose(name);
-      playHoverSound();
+      playSound(hoverSound);
+      if (hasLetter) {
+        openLetter.dataset.page = name;
+        openLetter.setAttribute("aria-label", "Open " + label.getAttribute("aria-label"));
+        openLetter.hidden = false;
+      }
     });
   }
   document.addEventListener("pointerdown", event => {
-    if (!event.target.closest("button")) showPose("idle");
+    if (!letter.open && !event.target.closest("button")) showPose("idle");
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") showPose("idle");
+    if (event.key === "Escape" && !letter.open) showPose("idle");
   });
   drawing.querySelector(".rabbit").addEventListener("click", () => {
     showPose("idle");

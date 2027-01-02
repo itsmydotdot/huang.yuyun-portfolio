@@ -208,3 +208,193 @@ body {
   .about-line { left: 13%; top: 43%; width: 31%; }
   .greeting { left: 29%; top: 43%; width: 66%; }
 }
+
+/* The second tap has a visible target on touchscreens. */
+.open-letter {
+  position: absolute;
+  width: clamp(74px, 10%, 110px);
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #676c32;
+  padding: 1px 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.open-letter[data-page="about"] { left: 9%; top: 74%; }
+.open-letter[data-page="contact"] { left: 33%; top: 84%; }
+@media (max-aspect-ratio: 9/10) {
+  .open-letter { width: 23%; }
+  .open-letter[data-page="about"] { left: 11%; top: 37%; }
+  .open-letter[data-page="contact"] { left: 59%; top: 44%; }
+}
+
+@font-face {
+  font-family: "Special Elite";
+  src: url("assets/special-elite.woff2") format("woff2");
+  font-display: swap;
+}
+body:has(#letter[open]) { overflow: hidden; }
+#letter {
+  --paper: url("assets/parchment.webp");
+  --crease: to right;
+  --grain-size: 200% 100%;
+  --hinge: left center;
+  --flip: rotateY(-180deg);
+  width: min(92vw, 910px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #362c22;
+  overflow: visible;
+  font: clamp(16px, 2.05vw, 20px)/1.58 "Special Elite", "Courier New", monospace;
+}
+#letter::backdrop {
+  background: rgb(46 35 23 / 46%);
+  backdrop-filter: blur(3px);
+}
+#letter[data-page="contact"] .bio,
+#letter[data-page="about"] .address { display: none; }
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: min(55vw, 535px);
+  transform: rotate(-1deg);
+  perspective: 1700px;
+  filter: drop-shadow(2px 5px 3px #39210e4f) drop-shadow(4px 15px 20px #2a1b124d);
+}
+.leaf {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  background: var(--paper) left top / var(--grain-size) no-repeat;
+  mask: var(--paper) left top / var(--grain-size) no-repeat;
+  padding: 3.6em 2.3em 3em 3em;
+}
+.first {
+  background-image: linear-gradient(var(--crease), transparent 88%, #714d2410 97%, #58371230 99.6%, #6d451952), var(--paper);
+  background-size: 100% 100%, var(--grain-size);
+}
+.turn {
+  position: relative;
+  display: grid;
+  transform-origin: var(--hinge);
+  transform-style: preserve-3d;
+}
+.second, .reverse { backface-visibility: hidden; }
+.second {
+  padding-inline: 2.3em 3em;
+  background-image: linear-gradient(var(--crease), #fff9d880, #fff6c71c 2%, transparent 10%), var(--paper);
+  background-size: 100% 100%, var(--grain-size);
+  background-position: right bottom;
+  mask-position: right bottom;
+}
+.reverse {
+  position: absolute;
+  inset: 0;
+  background-position: right bottom;
+  mask-position: right bottom;
+  transform: var(--flip);
+}
+.reverse::after {
+  content: "";
+  width: 4em;
+  height: 4em;
+  justify-self: center;
+  background: url("assets/favicon.svg") center / contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: .6;
+  transform: rotate(8deg);
+}
+.fold-close {
+  position: absolute;
+  right: 2.8%;
+  top: 4.8%;
+  width: 46px;
+  height: 46px;
+  padding: 3px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.fold-close:hover { color: #8b4427; }
+#letter :focus-visible, .open-letter:focus-visible {
+  outline: 2px dashed #72562c;
+  outline-offset: 3px;
+}
+#letter h2 { margin: 0 0 1.15em; font-size: inherit; }
+#letter h2 svg {
+  display: block;
+  fill: none;
+  height: 4.35em;
+  stroke: currentColor;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#pencil);
+}
+#letter p { margin: 0; }
+#letter p + p { margin-top: 1em; }
+.portrait { width: 100%; max-height: 20em; }
+.mail { display: block; width: 66%; margin: 1.35em auto 0; transform: rotate(-7deg); }
+#letter dl { margin: 0; }
+#letter dt { color: #5c5929; font-size: .91em; }
+#letter dd { margin: 0; }
+#letter dd + dt { margin-top: 1.65em; }
+#letter a {
+  display: inline-block;
+  padding: .12em 0;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #777638;
+  text-underline-offset: .27em;
+  overflow-wrap: anywhere;
+}
+#letter a:hover { color: #7d3e27; }
+
+@media (max-width: 559px), (max-width: 740px) and (min-height: 501px) {
+  #letter {
+    --grain-size: 100% 200%;
+    --crease: to bottom;
+    --hinge: center top;
+    --flip: rotateX(180deg);
+    width: min(94vw, 450px);
+    font-size: clamp(15px, 4.4vw, 18px);
+    line-height: 1.42;
+  }
+  .sheet {
+    grid-template-columns: 100%;
+    grid-template-rows: 1fr 1fr;
+    transform: rotate(-.65deg);
+  }
+  .leaf { padding: 2.1em 1.8em 1.4em; }
+  .second { padding-block: 1.3em 2em; }
+  .fold-close { right: 4%; top: 3%; }
+  #letter h2 { margin-bottom: .65em; }
+  #letter h2 svg { height: 3.2em; }
+  #letter p + p { margin-top: .65em; }
+  #letter dd + dt { margin-top: .8em; }
+  #letter a { min-height: 30px; }
+  .portrait { height: 100%; max-height: 15em; }
+  .mail { width: 48%; margin-top: .3em; }
+}
+@media (min-width: 560px) and (max-height: 500px) {
+  #letter { font-size: clamp(14px, 3.85svh, 17px); width: min(95vw, 800px); }
+  .sheet { min-height: 92svh; }
+  .leaf { padding: 1.7em 1.65em; }
+  .portrait { max-height: 68svh; }
+  .mail { max-height: 31svh; margin-top: .5em; }
+  #letter h2 { margin-bottom: .5em; }
+  #letter h2 svg { height: 3em; }
+  #letter dd + dt { margin-top: .9em; }
+  .fold-close { top: 2%; right: 2%; }
+}
+@media (max-height: 670px) {
+  #letter { max-height: 100dvh; overflow: auto; overscroll-behavior: contain; }
+  .sheet { transform: none; }
+}
