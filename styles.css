@@ -395,6 +395,20 @@ body:has(#letter[open]) { overflow: hidden; }
   .fold-close { top: 2%; right: 2%; }
 }
 @media (max-height: 670px) {
-  #letter { max-height: 100dvh; overflow: auto; overscroll-behavior: contain; }
-  .sheet { transform: none; }
+  /* Leave room for the turning page. Tall content can still scroll vertically. */
+  #letter[open] {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  #letter::-webkit-scrollbar { display: none; }
+  .sheet {
+    flex: none;
+    margin-block: auto;
+    transform: none;
+    perspective: 3200px;
+  }
 }
