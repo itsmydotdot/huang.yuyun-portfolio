@@ -11,7 +11,10 @@
   <link rel="preload" href="assets/parchment.webp" as="image">
   <link rel="preload" href="assets/special-elite.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=16">
-  <script src="script.js?v=14"></script>
+  <link rel="stylesheet" href="album.css">
+  <script defer src="artworks.js"></script>
+  <script defer src="album.js"></script>
+  <script src="script.js?v=15"></script>
 </head>
 <body id="top">
   <audio id="hover-sound" preload="auto" src="assets/bounce.wav"></audio>
@@ -82,10 +85,10 @@
             </g>
           </svg>
         </button>
-        <button type="button" class="illustration" data-trigger="illustration" aria-pressed="false" aria-label="Illustration">
+        <button type="button" class="illustration" data-trigger="illustration" aria-haspopup="dialog" aria-controls="album" aria-pressed="false" aria-label="Illustration">
           <svg viewBox="458 480 440 164" aria-hidden="true">
             <path class="ring" pathLength="1" d="M785 655C621 685 407 661 408 563C409 481 545 454 712 451C843 449 938 481 937 541C935 609 822 658 693 669Q535 687 472 636"/>
-            <g>
+            <g id="illustration-ink">
               <path d="M477 498Q475 567 483 624M497 510C497 562 486 629 516 623M524 508C524 554 514 624 549 614M557 528C549 616 587 616 574 530M610 518Q580 509 589 529Q631 567 577 612M617 505L647 501M634 505L631 603M658 601L659 508Q705 503 655 555C666 569 688 581 699 598M696 567Q700 537 712 502L718 584M699 549L715 547M731 503L755 500M744 507L740 606M778 516L773 596M818 518C804 516 801 548 796 568Q795 591 812 586Q833 581 820 519ZM839 588Q846 543 845 505Q889 681 875 502"/>
               <path stroke-width="3" d="M479 499L477 541M484 625L481 605M525 509L523 559M617 506L647 502M636 502L635 529M718 549L720 583M779 518L777 553M875 500L878 541"/>
             </g>
@@ -402,5 +405,55 @@
       </button>
     </div>
   </dialog>
+  <dialog id="album" aria-label="Illustration sketchbook">
+    <div class="sketchbook">
+      <div class="paper-tabs" role="group" aria-label="Illustration medium">
+        <button type="button" data-medium="digital" aria-pressed="true">Digital</button>
+        <button type="button" data-medium="traditional" aria-pressed="false">Traditional</button>
+      </div>
+      <div class="spread"></div>
+      <button class="album-close" type="button" aria-label="Close sketchbook" autofocus>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 9Q19 23 34 34M34 8Q29 15 11 35M12 9L19 20"/></svg>
+      </button>
+      <div class="page-nav">
+        <button class="previous" type="button" aria-label="Previous page"><svg viewBox="0 0 60 36" aria-hidden="true"><path d="M54 17Q35 21 6 17L24 4M7 17Q17 20 23 31"/></svg></button>
+        <output aria-live="polite"></output>
+        <button class="next" type="button" aria-label="Next page"><svg viewBox="0 0 60 36" aria-hidden="true"><path d="M5 20Q29 16 53 19L37 5M53 19Q41 25 36 31"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="art-view" aria-label="Enlarged illustration">
+    <button class="album-close" type="button" aria-label="Back to sketchbook" autofocus>
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 9Q19 23 34 34M34 8Q29 15 11 35M12 9L19 20"/></svg>
+    </button>
+    <div class="art-stage"></div>
+    <div class="page-nav">
+      <button class="previous" type="button" aria-label="Previous artwork"><svg viewBox="0 0 60 36" aria-hidden="true"><path d="M54 17Q35 21 6 17L24 4M7 17Q17 20 23 31"/></svg></button>
+      <output aria-live="polite"></output>
+      <button class="next" type="button" aria-label="Next artwork"><svg viewBox="0 0 60 36" aria-hidden="true"><path d="M5 20Q29 16 53 19L37 5M53 19Q41 25 36 31"/></svg></button>
+    </div>
+  </dialog>
+  <template id="artwork">
+    <div class="work">
+      <div class="mount">
+        <button class="print" type="button">
+          <span class="card">
+            <span class="face"><img draggable="false" alt=""></span>
+            <span class="credit">
+              <img class="mark" src="assets/favicon.svg" alt="">
+              <span class="kind"></span>
+              <strong></strong>
+              <span class="detail"></span>
+            </span>
+          </span>
+          <span class="tape"></span>
+        </button>
+      </div>
+      <button class="flip" type="button" aria-pressed="false">
+        <svg viewBox="0 0 34 26" aria-hidden="true"><path d="M7 21C-7 4 31-4 30 12Q30 21 16 20L22 13M16 20L23 25"/></svg>
+        <span>Flip for source</span>
+      </button>
+    </div>
+  </template>
 </body>
 </html>

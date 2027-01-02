@@ -125,7 +125,17 @@ document.addEventListener("DOMContentLoaded", () => {
   let motion = [];
   let closing = false;
 
+  const album = createAlbum(playSound, reducedMotion);
+  if (location.hash === "#illustration-preview") {
+    import("./preview.js").then(({ preview }) => preview(album));
+  }
+
   function showLetter(name) {
+    if (name === "illustration") {
+      hoverSound.pause();
+      album.open();
+      return;
+    }
     if (letter.open) return;
     letter.dataset.page = name;
     letter.setAttribute("aria-labelledby", name + "-title");
@@ -200,16 +210,17 @@ document.addEventListener("DOMContentLoaded", () => {
       playSound(hoverSound);
       if (hasLetter) {
         openLetter.dataset.page = name;
+        openLetter.setAttribute("aria-controls", label.getAttribute("aria-controls"));
         openLetter.setAttribute("aria-label", "Open " + label.getAttribute("aria-label"));
         openLetter.hidden = false;
       }
     });
   }
   document.addEventListener("pointerdown", event => {
-    if (!letter.open && !event.target.closest("button")) showPose("idle");
+    if (!document.querySelector("dialog[open]") && !event.target.closest("button")) showPose("idle");
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !letter.open) showPose("idle");
+    if (event.key === "Escape" && !document.querySelector("dialog[open]")) showPose("idle");
   });
   drawing.querySelector(".rabbit").addEventListener("click", () => {
     showPose("idle");
